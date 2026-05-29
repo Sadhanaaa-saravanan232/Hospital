@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Maintenance – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .maintenance-wrapper {
+      flex: 1;
+      background: linear-gradient(rgba(26,60,160,0.85), rgba(26,60,160,0.85)),
+                  url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1600&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .maintenance-content {
+      max-width: 650px;
+      width: 100%;
+      color: #fff;
+    }
+
+    .maintenance-content h1 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .maintenance-content h4 {
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .maintenance-content p {
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      opacity: 0.85;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 40px;
+      background: #fff;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #1e40af; /* Darker blue */
+      width: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .progress-bar span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+  
+    .maintenance-footer {
+      background: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-footer-socials a {
+      color: #3b5998; 
+      font-size: 13px;
+      margin-right: 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .m-footer-socials a:hover {
+      color: #1a2340;
+    }
+
+    .m-footer-copy {
+      font-size: 10px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .maintenance-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      .m-footer-socials a {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="maintenance-wrapper">
+    <div class="maintenance-content">
+      <h1>Maintenance Mode</h1>
+      <h4>Our website is going under maintenance. We will be back very soon!</h4>
+      <p>A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine.</p>
+      
+      <div class="progress-container">
+        <div class="progress-bar">
+          <span>Current Process</span>
+          <span>68%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="maintenance-footer">
+    <div class="m-footer-socials">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+    <div class="m-footer-copy">
+      COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED
+    </div>
+  </div>
+
+</body>
+</html>

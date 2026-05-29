@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Single Posts – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+.page-hero {
+      padding: 120px 0 100px;
+      background: linear-gradient(rgba(26,60,160,0.82), rgba(26,60,160,0.82)),
+                  url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=80') center/cover;
+      color: #fff;
+      text-align: center;
+    }
+    .page-hero h1 {
+      font-size: 40px; font-weight: 700;
+      margin-bottom: 16px; line-height: 1.2;
+    }
+    .post-hero-meta {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap;
+      font-size: 13px; color: rgba(255,255,255,0.85);
+    }
+    .post-hero-meta .ph-dot {
+      width: 5px; height: 5px;
+      background: rgba(255,255,255,0.7); border-radius: 50%;
+      display: inline-block;
+    }
+
+.breadcrumb-bar {
+      background: #fff;
+      border-bottom: 1px solid #eef2f6;
+      padding: 14px 0;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #999;
+    }
+    .breadcrumb a {
+      color: #666; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .breadcrumb a:hover { color: #4a8deb; }
+    .breadcrumb .bc-sep {
+      font-size: 11px; color: #ccc;
+    }
+    .breadcrumb .bc-current {
+      color: #1a4fa0; font-weight: 600;
+    }
+
+.inner { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+.singleposts-section { padding: 50px 0; background: #fff; }
+
+    .singlepost-container {
+      display: flex;
+      gap: 30px;
+    }
+
+    .post-main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-main-content .post-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 24px;
+      line-height: 1.35;
+    }
+
+    .post-main-content .post-p {
+      font-size: 14.5px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .post-main-content .inline-link {
+      color: #1a2340;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .post-main-content .inline-link:hover {
+      color: #4a8deb;
+    }
+
+.post-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .post-gallery img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: transform 0.3s;
+    }
+    .post-gallery img:hover {
+      transform: scale(1.02);
+    }
+
+.post-sidebar {
+      width: 330px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-widget {
+      margin-bottom: 40px;
+    }
+
+    .sidebar-widget .widget-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f4f8;
+      position: relative;
+    }
+
+    .sidebar-widget .widget-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 50px;
+      height: 2px;
+      background: #4a8deb;
+    }
+
+.recent-articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .recent-article-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .recent-article-item .ra-thumb {
+      width: 70px;
+      height: 70px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .recent-article-item .ra-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .recent-article-item .ra-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .recent-article-item .ra-info h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a2340;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .recent-article-item .ra-info h4 a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .recent-article-item .ra-info h4 a:hover {
+      color: #4a8deb;
+    }
+
+    .recent-article-item .ra-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .recent-article-item .ra-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+.tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-cloud a {
+      display: inline-block;
+      background: #4a8deb;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .tag-cloud a:hover {
+      background: #1a4fa0;
+    }
+
+.post-navigation {
+      display: flex;
+      justify-content: space-between;
+      padding: 24px 0 16px;
+      margin-top: 40px;
+    }
+    .post-navigation .prev-post,
+    .post-navigation .next-post {
+      display: flex;
+      flex-direction: column;
+    }
+    .post-navigation .next-post {
+      align-items: flex-end;
+      text-align: right;
+    }
+    .post-navigation .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #999;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .post-navigation .nav-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #4a8deb;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .post-navigation .nav-title:hover {
+      color: #1a4fa0;
+    }
+
+.post-shares-bar {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 20px 0;
+      border-top: 1px solid #f0f4f8;
+      margin-bottom: 45px;
+    }
+    .post-shares-bar .shares-count {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #222;
+      text-transform: uppercase;
+    }
+    .post-shares-bar .shares-count strong {
+      font-size: 13px;
+      margin-right: 4px;
+    }
+    .post-shares-bar .share-socials {
+      display: flex;
+      gap: 20px;
+    }
+    .post-shares-bar .share-socials a {
+      color: #333;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .post-shares-bar .share-socials a:hover {
+      color: #4a8deb;
+    }
+
+.post-author-box {
+      display: flex;
+      gap: 20px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      margin-bottom: 45px;
+      border: 1px solid #eef2f6;
+      align-items: center;
+    }
+    .post-author-box .author-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .post-author-box .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .post-author-box .author-desc h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 8px;
+    }
+    .post-author-box .author-desc p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+.related-posts-section {
+      margin-top: 45px;
+    }
+    .related-posts-section .related-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4a8deb;
+      margin-bottom: 24px;
+    }
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .related-post-card {
+      background: transparent;
+      overflow: hidden;
+      border: none;
+      transition: none;
+    }
+    .related-post-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .related-post-card .related-thumb {
+      height: 170px;
+      overflow: hidden;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .related-post-card .related-thumb img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .related-post-card:hover .related-thumb img {
+      transform: scale(1.04);
+    }
+    .related-post-card .related-info {
+      padding: 0;
+    }
+    .related-post-card .related-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a2340;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .related-post-card .related-info h4 a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+    .related-post-card .related-info h4 a:hover {
+      color: #4a8deb;
+    }
+    .related-post-card .related-meta {
+      font-size: 11px;
+      color: #4a8deb;
+      font-weight: 500;
+    }
+
+.comment-form-section {
+      margin-top: 45px;
+      padding-top: 40px;
+      border-top: 1px solid #f0f4f8;
+    }
+    .reply-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4a8deb;
+      margin-bottom: 24px;
+    }
+    .reply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .reply-form .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .reply-form textarea,
+    .reply-form input[type="text"],
+    .reply-form input[type="email"] {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #333;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .reply-form textarea:focus,
+    .reply-form input[type="text"]:focus,
+    .reply-form input[type="email"]:focus {
+      border-color: #4a8deb;
+      background: #fff;
+      outline: none;
+    }
+    .reply-form textarea {
+      resize: vertical;
+      min-height: 160px;
+    }
+    
+    .form-row-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .form-row-three {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+
+    .checkbox-group {
+      flex-direction: row !important;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 3px;
+      width: 14px;
+      height: 14px;
+      accent-color: #4a8deb;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .submit-group {
+      margin-top: 10px;
+    }
+    .btn-submit-comment {
+      display: inline-block;
+      width: fit-content;
+      background: #4a8deb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(74, 141, 235, 0.25);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit-comment:hover {
+      background: #1a4fa0;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 79, 160, 0.3);
+    }
+
+    .captcha-group {
+      margin-top: 15px;
+    }
+    .captcha-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .captcha-input {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #666;
+    }
+
+.widget-text-content {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+.sidebar-services-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-services-list li {
+      border-bottom: 1px solid #f0f4f8;
+      padding: 12px 0;
+    }
+    .sidebar-services-list li:last-child {
+      border-bottom: none;
+    }
+    .sidebar-services-list li a {
+      display: flex;
+      align-items: center;
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s, padding-left 0.2s;
+      position: relative;
+      padding-left: 12px;
+    }
+    .sidebar-services-list li a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 14px;
+      background: #4a8deb;
+    }
+    .sidebar-services-list li a::after {
+      content: '→';
+      position: absolute;
+      left: 12px;
+      opacity: 0;
+      transition: opacity 0.2s, left 0.2s;
+      color: #4a8deb;
+      font-weight: 700;
+    }
+    .sidebar-services-list li a:hover {
+      color: #4a8deb;
+      padding-left: 32px;
+    }
+    .sidebar-services-list li a:hover::after {
+      opacity: 1;
+      left: 16px;
+    }
+
+@media (max-width: 1024px) {
+      .inner {
+        padding: 0 15px;
+      }
+      .singlepost-container {
+        gap: 20px;
+      }
+      .singleposts-section {
+        padding: 45px 0;
+      }
+      .post-sidebar {
+        width: 280px;
+      }
+    }
+    @media (max-width: 768px) {
+      .singlepost-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .post-sidebar {
+        width: 100%;
+      }
+      .singleposts-section {
+        padding: 30px 0;
+      }
+      .post-gallery {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .related-posts-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+<div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctor</a>
+        <div class="nav-dropdown">
+          <a href="pages.html">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <div class="nav-dropdown active">
+          <a href="blog.html" class="active">Blog <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="blog.html">Blog Full</a>
+            <a href="blogcolumn.html">Blog Columns</a>
+            <a href="singleposts.html">Single Posts</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+<section class="page-hero">
+    <div class="inner">
+      <h1>Standard Post Type</h1>
+      <div class="post-hero-meta">
+        <span>John Smith</span>
+        <span class="ph-dot"></span>
+        <span>Blog, Post Format</span>
+        <span class="ph-dot"></span>
+        <span>no comments</span>
+      </div>
+    </div>
+  </section>
+
+<div class="breadcrumb-bar">
+    <div class="inner">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="bc-sep"><i class="fa-solid fa-chevron-right"></i></span>
+        <a href="blog.html">Blog</a>
+        <span class="bc-sep"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="bc-current">Standard Post Type</span>
+      </nav>
+    </div>
+  </div>
+
+<section class="singleposts-section">
+    <div class="inner">
+      <div class="singlepost-container">
+
+<main class="post-main-content">
+          <h2 class="post-title">I neglect my talents</h2>
+          <p class="post-p">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life. <strong>Read This:</strong> <a href="#" class="inline-link">New Law Article</a></p>
+
+          <div class="post-gallery">
+            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=500&q=80" alt="Futuristic Body Hologram Scanner">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=80" alt="Dentist checkup">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&q=80" alt="Doctors Stethoscope and Arm">
+          </div>
+
+          <p class="post-p">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line.</p>
+
+<div class="post-navigation">
+            <div class="prev-post">
+              <span class="nav-label">PREVIOUS POST</span>
+              <a href="#" class="nav-title">Video Post Format</a>
+            </div>
+            <div class="next-post">
+              <span class="nav-label">NEXT POST</span>
+              <a href="#" class="nav-title">Audio Post Format</a>
+            </div>
+          </div>
+
+<div class="post-shares-bar">
+            <span class="shares-count"><strong>0</strong> SHARES</span>
+            <div class="share-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+
+<div class="post-author-box">
+            <div class="author-avatar">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80" alt="John Smith">
+            </div>
+            <div class="author-desc">
+              <h3>John Smith</h3>
+              <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmar.</p>
+            </div>
+          </div>
+
+<div class="related-posts-section">
+            <h3 class="related-title">Related Posts</h3>
+            <div class="related-posts-grid">
+
+<div class="related-post-card">
+                <div class="related-thumb">
+                  <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt="Cancer treatment lab research">
+                </div>
+                <div class="related-info">
+                  <h4><a href="#">Using anthrax to fight cancer effectively</a></h4>
+                  <div class="related-meta">
+                    <span>February 28, 2019 &nbsp;&bull;&nbsp; John Smith</span>
+                  </div>
+                </div>
+              </div>
+
+<div class="related-post-card">
+                <div class="related-thumb">
+                  <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&q=80" alt="Stethoscope blood marker">
+                </div>
+                <div class="related-info">
+                  <h4><a href="#">These blood markers may indicate a higher risk of disease</a></h4>
+                  <div class="related-meta">
+                    <span>February 28, 2019 &nbsp;&bull;&nbsp; John Smith</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+<div class="comment-form-section">
+            <h3 class="reply-title">Leave a Reply</h3>
+            <form class="reply-form">
+              <div class="form-group full-width">
+                <textarea name="comment" rows="8" placeholder="Comment*" required></textarea>
+              </div>
+              <div class="form-row-three">
+                <div class="form-group">
+                  <input type="text" name="author" placeholder="Name*" required>
+                </div>
+                <div class="form-group">
+                  <input type="email" name="email" placeholder="Email*" required>
+                </div>
+                <div class="form-group">
+                  <input type="text" name="url" placeholder="Website">
+                </div>
+              </div>
+              <div class="form-group checkbox-group">
+                <input type="checkbox" id="save-info" name="save-info">
+                <label for="save-info">Save my name, email, and website in this browser for the next time I comment.</label>
+              </div>
+              
+              <div class="form-group submit-group">
+                <button type="submit" class="btn-submit-comment">POST COMMENT</button>
+              </div>
+
+<div class="form-group captcha-group">
+                <label class="captcha-label">Current [email protected] *</label>
+                <input type="text" name="captcha" value="6.5.1" class="captcha-input">
+              </div>
+            </form>
+          </div>
+        </main>
+
+<aside class="post-sidebar">
+
+<div class="sidebar-widget">
+            <h3 class="widget-title">Recent Articles</h3>
+            <div class="recent-articles-list">
+
+<div class="recent-article-item">
+                <div class="ra-thumb">
+                  <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=150&q=80" alt="Cancer treatment lab research">
+                </div>
+                <div class="ra-info">
+                  <h4><a href="#">Using anthrax to fight cancer effectively</a></h4>
+                  <div class="ra-meta">
+                    <span class="ra-meta-item"><i class="fa-regular fa-clock"></i> FEBRUARY 28, 2019</span>
+                    <span class="ra-meta-item"><i class="fa-regular fa-file-lines"></i> JOHN SMITH</span>
+                  </div>
+                </div>
+              </div>
+
+<div class="recent-article-item">
+                <div class="ra-thumb">
+                  <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=150&q=80" alt="Stethoscope blood marker">
+                </div>
+                <div class="ra-info">
+                  <h4><a href="#">These blood markers may indicate a higher risk of disease</a></h4>
+                  <div class="ra-meta">
+                    <span class="ra-meta-item"><i class="fa-regular fa-clock"></i> FEBRUARY 28, 2019</span>
+                    <span class="ra-meta-item"><i class="fa-regular fa-file-lines"></i> JOHN SMITH</span>
+                  </div>
+                </div>
+              </div>
+
+<div class="recent-article-item">
+                <div class="ra-thumb">
+                  <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=150&q=80" alt="Brushing teeth dental care">
+                </div>
+                <div class="ra-info">
+                  <h4><a href="#">Brushing your teeth may keep your heart healthy</a></h4>
+                  <div class="ra-meta">
+                    <span class="ra-meta-item"><i class="fa-regular fa-clock"></i> FEBRUARY 28, 2019</span>
+                    <span class="ra-meta-item"><i class="fa-regular fa-file-lines"></i> JOHN SMITH</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+<div class="sidebar-widget">
+            <h3 class="widget-title">Tag Cloud</h3>
+            <div class="tag-cloud">
+              <a href="#">Antibiotic</a>
+              <a href="#">Diseases</a>
+              <a href="#">Drugs</a>
+              <a href="#">Health Care</a>
+              <a href="#">Heart Rate</a>
+              <a href="#">Hospital</a>
+              <a href="#">Infectious</a>
+              <a href="#">Influenza</a>
+              <a href="#">Medicine</a>
+              <a href="#">Nfluenza</a>
+              <a href="#">Pregnancy</a>
+              <a href="#">Radiology</a>
+              <a href="#">Vaccine</a>
+            </div>
+          </div>
+
+<div class="sidebar-widget">
+            <h3 class="widget-title">Text Widget</h3>
+            <p class="widget-text-content">Nulla vitae elit libero, a pharetra augue. Nulla vitae elit libero, a pharetra augue. Nulla vitae elit libero, a pharetra augue. Donec sed odio dui. Etiam porta sem malesuada.</p>
+          </div>
+
+<div class="sidebar-widget">
+            <h3 class="widget-title">Our Services</h3>
+            <ul class="sidebar-services-list">
+              <li><a href="lung disease.html">Lung Diseases</a></li>
+              <li><a href="#">Orthopaedic</a></li>
+              <li><a href="#">Pharmacy</a></li>
+              <li><a href="#">Sport Injury</a></li>
+              <li><a href="our services.html">Heart</a></li>
+              <li><a href="our services.html">Dental Service</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+<footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

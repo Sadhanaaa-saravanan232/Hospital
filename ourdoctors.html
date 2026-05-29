@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Our Doctors – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+    
+    .doctors-hero {
+      padding: 110px 0 60px;
+      background: linear-gradient(rgba(26,79,160,0.87), rgba(26,79,160,0.87)),
+                  url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&q=80') center/cover;
+      color: #fff;
+    }
+    .doctors-hero-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+    .doctors-hero h1 { font-size: 46px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .doctors-hero p { font-size: 15px; color: rgba(255,255,255,0.88); margin-bottom: 45px; }
+    .hero-breadcrumb {
+      font-size: 13px; color: rgba(255,255,255,0.7);
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px;
+    }
+    .hero-breadcrumb a { color: #fff; }
+    .hero-breadcrumb span { margin: 0 8px; color: rgba(255,255,255,0.45); }
+
+    
+    .doctors-section { padding: 60px 0 80px; background: #fff; }
+    .doctors-inner { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+
+    
+    .doc-filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      margin-bottom: 45px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0;
+    }
+    .doc-tab {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding-bottom: 14px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      top: 1px;
+    }
+    .doc-tab:hover { color: #1a4fa0; }
+    .doc-tab.active {
+      color: #1a4fa0;
+      border-bottom: 2px solid #1a4fa0;
+    }
+
+    
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    
+    .doc-card {
+      background: #fff;
+      border: 1px solid #e8edf4;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .doc-card:hover {
+      box-shadow: 0 12px 35px rgba(26, 79, 160, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .doc-photo {
+      width: 100%;
+      height: 260px;
+      background-size: cover;
+      background-position: center top;
+      display: block;
+    }
+
+    .doc-body {
+      padding: 20px 22px 22px;
+      text-align: center;
+      border-top: 1px solid #f0f4f8;
+    }
+    .doc-body h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1a4fa0;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+    .doc-body .dep {
+      font-size: 11.5px;
+      color: #999;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    
+    .stats-bar {
+      background: linear-gradient(135deg, #1a4fa0, #1660c7);
+      padding: 46px 0;
+    }
+    .stats-inner {
+      max-width: 820px; margin: 0 auto; padding: 0 30px;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 20px; text-align: center;
+    }
+    .stat-num {
+      font-size: 38px; font-weight: 700; color: #fff;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 12px; color: rgba(255,255,255,0.78);
+      font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    
+    .private-care {
+      padding: 35px 0;
+      background: #f8fafc;
+    }
+    .private-care-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 30px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 70px; align-items: center;
+    }
+    .pc-img-wrap {
+      position: relative;
+      border-radius: 4px; overflow: hidden;
+    }
+    .pc-img {
+      width: 100%; height: 380px;
+      background: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=700&q=80') center/cover;
+      border-radius: 4px;
+    }
+    .pc-play-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pc-play-btn:hover { transform: translate(-50%,-50%) scale(1.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .pc-play-btn i { font-size: 20px; color: #1a4fa0; margin-left: 4px; }
+    .pc-accent-box {
+      position: absolute; bottom: -20px; left: -20px;
+      width: 120px; height: 120px;
+      background: rgba(26,79,160,0.12);
+      border-radius: 4px; z-index: -1;
+    }
+    .pc-content h2 {
+      font-size: 26px; font-weight: 700; color: #1a2340;
+      margin-bottom: 14px;
+    }
+    .pc-divider {
+      width: 36px; height: 3px; background: #1a4fa0;
+      margin-bottom: 20px; border-radius: 2px;
+    }
+    .pc-lead {
+      font-size: 13.5px; font-weight: 600; color: #1a4fa0;
+      line-height: 1.8; margin-bottom: 14px;
+    }
+    .pc-desc {
+      font-size: 12.5px; line-height: 1.85; color: #777;
+      margin-bottom: 22px;
+    }
+    .pc-bullets { display: flex; flex-direction: column; gap: 9px; margin-bottom: 28px; }
+    .pc-bullet {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; color: #555; font-weight: 500;
+    }
+    .pc-bullet i { font-size: 13px; color: #1a4fa0; }
+    .pc-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 28px; background: #1a4fa0; color: #fff;
+      border-radius: 4px; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .pc-btn:hover { background: #133a75; }
+
+    
+    .appt-section {
+      padding: 0;
+      position: relative;
+    }
+    .appt-bg {
+      background: url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=1200&q=80') center/cover fixed;
+      position: relative;
+    }
+    .appt-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(26, 65, 155, 0.88);
+    }
+    .appt-container {
+      position: relative; z-index: 2;
+      max-width: 680px; margin: 0 auto;
+      padding: 70px 30px;
+      text-align: center;
+    }
+    .appt-container h2 {
+      font-size: 28px; font-weight: 700;
+      color: #fff; margin-bottom: 10px;
+    }
+    .appt-sub {
+      font-size: 13px; color: rgba(255,255,255,0.8);
+      margin-bottom: 4px;
+    }
+    .appt-emergency {
+      font-size: 13px; font-weight: 700;
+      color: #fff; margin-bottom: 32px;
+    }
+    .appt-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .appt-form-grid input,
+    .appt-form-grid textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 3px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .appt-form-grid input::placeholder,
+    .appt-form-grid textarea::placeholder { color: rgba(255,255,255,0.7); }
+    .appt-form-grid input:focus,
+    .appt-form-grid textarea:focus {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.18);
+    }
+    .appt-form-grid textarea {
+      grid-column: span 2;
+      resize: none;
+      height: 100px;
+    }
+    .appt-submit-row {
+      grid-column: span 2;
+      margin-top: 4px;
+    }
+    .appt-submit-btn {
+      width: 100%;
+      padding: 14px 0;
+      background: rgba(70,110,220,0.7);
+      color: #fff;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      border: none; border-radius: 3px;
+      cursor: pointer; font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+    .appt-submit-btn:hover { background: rgba(26,79,160,0.95); }
+
+    
+    @media (max-width: 900px) {
+      .doc-grid { grid-template-columns: repeat(2,1fr); }
+      .private-care-inner { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 560px) {
+      .doc-grid { grid-template-columns: 1fr; }
+      .doc-filter-tabs { gap: 16px; flex-wrap: wrap; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+
+        <a href="ourdoctors.html" >Our Doctors</a>
+        <div class="nav-dropdown">
+          <a href="#">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="pages.html" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="doctors-hero">
+    <div class="doctors-hero-inner">
+      <h1>Meet Our Doctors</h1>
+      <p>Only best doctors here</p>
+      <div class="hero-breadcrumb">
+        <a href="index.html">Home</a><span>&gt;</span>
+        <a href="ourdoctors.html">Our Doctors</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="doctors-section">
+    <div class="doctors-inner">
+
+      
+      <div class="doc-filter-tabs">
+        <button class="doc-tab active" onclick="filterDocs(this,'all')">All</button>
+        <button class="doc-tab" onclick="filterDocs(this,'allergist')">Allergist</button>
+        <button class="doc-tab" onclick="filterDocs(this,'anesthesiologist')">Anesthesiologist</button>
+        <button class="doc-tab" onclick="filterDocs(this,'endocrinologist')">Endocrinologist</button>
+        <button class="doc-tab" onclick="filterDocs(this,'neurosurgeon')">Neurosurgeon</button>
+      </div>
+
+      
+      <div class="doc-grid" id="docGrid">
+
+        
+        <div class="doc-card" data-dept="anesthesiologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Joshua Clark</h4>
+            <div class="dep">Anesthesiologist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="anesthesiologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Steven Jacob</h4>
+            <div class="dep">Anesthesiologist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('images/allergyist.jpg');"></div>
+          <div class="doc-body">
+            <h4>Emma Bunton</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="neurosurgeon">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Emily Haden</h4>
+            <div class="dep">Neurosurgeon</div>
+          </div>
+        </div>
+
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Thomas Paul</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+        <div class="doc-card" data-dept="anesthesiologist">
+          <div class="doc-photo" style="background-image:url('images/docs.jpg');"></div>
+          <div class="doc-body">
+            <h4>David James</h4>
+            <div class="dep">Anesthesiologist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="endocrinologist">
+          <div class="doc-photo" style="background-image:url('images/neuroligst.jpg'); filter:saturate(0.7) brightness(1.05);"></div>
+          <div class="doc-body">
+            <h4>Michael Brown</h4>
+            <div class="dep">Endocrinologist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('images/general\ surgeon.jpg'); filter:hue-rotate(15deg);"></div>
+          <div class="doc-body">
+            <h4>Rachel Green</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="endocrinologist">
+          <div class="doc-photo" style="background-image:url('images/feamle\ dermotaligist.png.jpg');"></div>
+          <div class="doc-body">
+            <h4>Laura Mitchell</h4>
+            <div class="dep">Endocrinologist</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="stats-bar">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-num" data-target="200">200</div>
+        <div class="stat-label">Doctors</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="29000" data-suffix="+">29000+</div>
+        <div class="stat-label">Happy Patients</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="1000">1000</div>
+        <div class="stat-label">Medical Beds</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="150">150</div>
+        <div class="stat-label">Winning Awards</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="private-care">
+    <div class="private-care-inner">
+      
+      <div class="pc-img-wrap">
+        <div class="pc-img"></div>
+        <div class="pc-play-btn"><i class="fa-solid fa-play"></i></div>
+        <div class="pc-accent-box"></div>
+      </div>
+      
+      <div class="pc-content">
+        <h2>Private Care Service</h2>
+        <div class="pc-divider"></div>
+        <p class="pc-lead">
+          Pharmaceuticals or drugs or medicines are classified in various other groups besides their origin on the basis.
+        </p>
+        <p class="pc-desc">
+          Surgery of the respiratory tract is generally performed by specialists in cardiothoracic surgery (or thoracic surgery) though minor procedures may be performed by pulmonologists. Pulmonology is closely.
+        </p>
+        <div class="pc-bullets">
+          <div class="pc-bullet"><i class="fa-regular fa-circle-check"></i> CF-related diabetes (monthly)</div>
+          <div class="pc-bullet"><i class="fa-regular fa-circle-check"></i> Gastrointestinal (monthly)</div>
+          <div class="pc-bullet"><i class="fa-regular fa-circle-check"></i> CF-related liver disease (monthly)</div>
+          <div class="pc-bullet"><i class="fa-regular fa-circle-check"></i> Sweat testing (three times per month)</div>
+          <div class="pc-bullet"><i class="fa-regular fa-circle-check"></i> Difficult cystic fibrosis diagnosis (alternate months)</div>
+        </div>
+        <a href="#" class="pc-btn">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="appt-section">
+    <div class="appt-bg">
+      <div class="appt-container">
+        <h2>Make an appointment</h2>
+        <p class="appt-sub">We will send you a confirmation within 24 hours.</p>
+        <p class="appt-emergency">Emergency? Call 1-2554-2356-33</p>
+        <form class="appt-form-grid" onsubmit="return false">
+          <input type="text" placeholder="Full Name*" required>
+          <input type="tel" placeholder="Phone*" required>
+          <input type="email" placeholder="Email*" required>
+          <input type="text" placeholder="Lung Diseases">
+          <input type="text" placeholder="Date">
+          <input type="text" placeholder="Time">
+          <textarea placeholder="Message*" required></textarea>
+          <div class="appt-submit-row">
+            <button type="submit" class="appt-submit-btn">Submit Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function filterDocs(btn, dept) {
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.doc-card').forEach(card => {
+        if (dept === 'all' || card.dataset.dept === dept) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

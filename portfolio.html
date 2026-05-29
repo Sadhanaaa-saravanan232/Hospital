@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Portfolio – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+    
+    .page-hero {
+      padding: 120px 0 100px;
+      background: linear-gradient(rgba(26,60,160,0.85), rgba(26,60,160,0.85)),
+                  url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=80') center/cover;
+      color: #fff;
+      text-align: center;
+    }
+    .page-hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 15px; }
+    .page-hero p { font-size: 16px; color: rgba(255,255,255,0.8); }
+
+    
+    .portfolio-section {
+      padding: 70px 0 100px;
+    }
+    .inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+
+    
+    .portfolio-filter {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .portfolio-filter button {
+      background: none;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .portfolio-filter button:hover,
+    .portfolio-filter button.active {
+      color: #1a2340;
+    }
+
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 30px;
+    }
+
+    .portfolio-item {
+      text-align: center;
+    }
+
+    .portfolio-img-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 25px;
+      cursor: pointer;
+    }
+    .portfolio-img-wrap img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-item:hover .portfolio-img-wrap img {
+      transform: scale(1.05);
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    .portfolio-overlay i {
+      color: #fff;
+      font-size: 24px;
+      transform: scale(0.5);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .portfolio-item:hover .portfolio-overlay i {
+      transform: scale(1);
+    }
+
+    .portfolio-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a2340;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      padding: 0 10px;
+    }
+    .portfolio-category {
+      font-size: 11px;
+      color: #999;
+    }
+
+    
+    @media (max-width: 900px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-filter { flex-wrap: wrap; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctors</a>
+        <div class="nav-dropdown">
+          <a href="pages.html">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="page-hero">
+    <div class="inner">
+      <h1>Portfolio 3 Columns</h1>
+      <p>No Excerpt, With Space</p>
+    </div>
+  </section>
+
+  
+  <section class="portfolio-section">
+    <div class="inner">
+      
+      
+      <div class="portfolio-filter">
+        <button class="active" data-filter="all">ALL</button>
+        <button data-filter="allergist">ALLERGIST</button>
+        <button data-filter="anesthesiology">ANESTHESIOLOGY</button>
+        <button data-filter="endocrinologist">ENDOCRINOLOGIST</button>
+      </div>
+
+      
+      <div class="portfolio-grid">
+        
+        <div class="portfolio-item" data-category="allergist">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1587740896339-96a76170508d?w=800&q=80" alt="Ambulance">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Using ALD Films to Coat Medical Devices and Implants</h3>
+          <span class="portfolio-category">Health Care / Medicine</span>
+        </div>
+
+        <div class="portfolio-item" data-category="anesthesiology">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=800&q=80" alt="Doctors looking at scan">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Incineration of Biological Hazard Waste</h3>
+          <span class="portfolio-category">Diseases / Radiology</span>
+        </div>
+
+        <div class="portfolio-item" data-category="endocrinologist">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Nurses">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Applications of Incineration in Disaster Zones</h3>
+          <span class="portfolio-category">Infectious / Vaccine</span>
+        </div>
+
+        <div class="portfolio-item" data-category="anesthesiology">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80" alt="Child at dentist">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">EKG Diagnostics Life Science Capabilities</h3>
+          <span class="portfolio-category">Antibiotic / Drugs</span>
+        </div>
+
+        <div class="portfolio-item" data-category="endocrinologist">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80" alt="MRI Scanner">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Easy Home-Based Health Checks You Can Do Today</h3>
+          <span class="portfolio-category">Hospital / Infectious</span>
+        </div>
+
+        <div class="portfolio-item" data-category="allergist">
+          <div class="portfolio-img-wrap">
+            <img src="images/eye.jpg" alt="Eye close up">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Veterinary Applications of Lactate Testing</h3>
+          <span class="portfolio-category">Health Care</span>
+        </div>
+
+        <div class="portfolio-item" data-category="endocrinologist">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80" alt="Surgical tools">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Lactate Testing in Athletes</h3>
+          <span class="portfolio-category">Health Care / Pharmacy</span>
+        </div>
+
+        <div class="portfolio-item" data-category="anesthesiology">
+          <div class="portfolio-img-wrap">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Patient getting back checked">
+            <div class="portfolio-overlay">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+          <h3 class="portfolio-title">Healthcare Applications of Lactate Testing</h3>
+          <span class="portfolio-category">Heart Rate</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.portfolio-filter button');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active class from all
+          filterBtns.forEach(b => b.classList.remove('active'));
+          // Add active class to clicked
+          btn.classList.add('active');
+
+          const filterValue = btn.getAttribute('data-filter');
+
+          portfolioItems.forEach(item => {
+            if (filterValue === 'all') {
+              item.style.display = 'block';
+            } else {
+              if (item.getAttribute('data-category') === filterValue) {
+                item.style.display = 'block';
+              } else {
+                item.style.display = 'none';
+              }
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

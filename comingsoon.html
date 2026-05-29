@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Coming Soon – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .comingsoon-wrapper {
+      flex: 1;
+      background: linear-gradient(rgba(30, 75, 175, 0.82), rgba(30, 75, 175, 0.82)),
+                  url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .comingsoon-content {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .top-subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    
+    .top-subtitle::before,
+    .top-subtitle::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      max-width: 100px;
+      margin: 0 15px;
+    }
+
+    .comingsoon-content h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-item .number {
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .countdown-item .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto 30px;
+    }
+
+    .comingsoon-content p {
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .subscribe-form {
+      display: flex;
+      max-width: 450px;
+      margin: 0 auto;
+      height: 44px;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+      border: none;
+      padding: 0 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      background: #4a8deb;
+      color: #fff;
+      border: none;
+      padding: 0 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .subscribe-form button:hover {
+      background: #3574d0;
+    }
+
+    @media (max-width: 600px) {
+      .comingsoon-content h1 {
+        font-size: 42px;
+      }
+      .countdown-container {
+        gap: 20px;
+      }
+      .countdown-item .number {
+        font-size: 36px;
+      }
+      .subscribe-form {
+        flex-direction: column;
+        height: auto;
+        gap: 10px;
+      }
+      .subscribe-form input,
+      .subscribe-form button {
+        height: 44px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="comingsoon-wrapper">
+    <div class="comingsoon-content">
+      <div class="top-subtitle">
+        <span>We Are</span>
+      </div>
+      
+      <h1>COMING<br>SOON</h1>
+      
+      <div class="countdown-container">
+        <div class="countdown-item">
+          <span class="number">333</span>
+          <span class="label">DAYS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="number">9</span>
+          <span class="label">HOURS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="number">52</span>
+          <span class="label">MINS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="number">32</span>
+          <span class="label">SECS</span>
+        </div>
+      </div>
+      
+      <div class="divider-line"></div>
+      
+      <p>Please subscribe to newsletter to get updates from us.</p>
+      
+      <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+        <input type="email" placeholder="Your Email Address" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

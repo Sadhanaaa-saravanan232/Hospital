@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Our Services – Mediz Medical Center</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  
+  .services-hero-section {
+    padding: 110px 0 60px;
+    background-image: linear-gradient(rgba(26, 79, 160, 0.85), rgba(26, 79, 160, 0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+  .services-hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+  .services-hero-inner h1 {
+    font-size: 46px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.5px;
+  }
+  .services-hero-inner p {
+    font-size: 15.5px;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    margin-bottom: 50px;
+  }
+  .services-breadcrumb {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+  }
+  .services-breadcrumb a {
+    color: #fff;
+    transition: color 0.2s;
+  }
+  .services-breadcrumb a:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .services-breadcrumb span {
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 8px;
+  }
+
+  
+  .services-intro-section {
+    background: #fdfdfd;
+    padding: 100px 0;
+    font-family: 'Poppins', sans-serif;
+    border-bottom: 1px solid #f2f5fa;
+  }
+  .services-intro-header {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 80px;
+    margin-bottom: 75px;
+    align-items: start;
+  }
+  .services-intro-left h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a2340;
+    margin-bottom: 15px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+  .services-intro-left .intro-lead {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a4fa0;
+    line-height: 1.65;
+  }
+  .services-intro-right p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #666;
+    margin-top: 6px;
+  }
+  
+  .services-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px 48px;
+  }
+  .services-intro-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .services-intro-item .item-icon {
+    font-size: 36px;
+    color: #1a4fa0;
+    margin-bottom: 22px;
+    line-height: 1;
+  }
+  .services-intro-item h3 {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #1a2340;
+    margin-bottom: 12px;
+  }
+  .services-intro-item p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #666;
+    margin-bottom: 18px;
+  }
+  .services-intro-item .item-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1a4fa0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .services-intro-item .item-link:hover {
+    gap: 9px;
+    color: #123c80;
+  }
+  
+  @media (max-width: 992px) {
+    .services-intro-header {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    .services-intro-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .services-intro-grid {
+      grid-template-columns: 1fr;
+    }
+    .services-intro-left h2 {
+      font-size: 26px;
+    }
+  }
+
+  
+  .about-faq-section {
+    padding: 100px 0;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+  .faq-inner {
+    max-width: 960px !important;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+  .faq-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.5px;
+  }
+  .faq-accordion-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+    padding: 18px 0;
+    position: relative;
+    outline: none;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-summary::before {
+    content: '+';
+    margin-right: 14px;
+    font-weight: 600;
+    font-size: 17px;
+    display: inline-block;
+    width: 14px;
+    transition: transform 0.2s;
+  }
+  details[open] .faq-summary::before {
+    content: '−';
+  }
+  .faq-summary:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .faq-content {
+    padding: 0 0 24px 28px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  
+  .newsletter-testimonial-section {
+    position: relative;
+    padding: 0 0 80px;
+    background: #fdfdfd;
+    font-family: 'Poppins', sans-serif;
+  }
+  .section-blue-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 280px;
+    background: #1a4fa0;
+    z-index: 1;
+  }
+  .newsl-testimonial-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 30px;
+    position: relative;
+    z-index: 2;
+  }
+  .floating-testimonial-card {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+  .testimonial-img-side {
+    background-image: url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 380px;
+  }
+  .testimonial-content-side {
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .testimonial-quote-icon {
+    font-size: 42px;
+    color: #1a4fa0;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+  .testimonial-content-side p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #555;
+    margin-bottom: 25px;
+    font-weight: 500;
+  }
+  .testimonial-author {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a4fa0;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .testimonial-author::after {
+    content: '';
+    width: 15px;
+    height: 1.5px;
+    background: #1a4fa0;
+    display: inline-block;
+  }
+  .testimonial-role {
+    font-size: 12.5px;
+    color: #888;
+    font-weight: 500;
+  }
+
+  
+  .newsletter-bar-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+    padding-top: 50px;
+    color: #fff;
+  }
+  .newsletter-left h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .newsletter-left p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .newsletter-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .newsletter-right-form {
+    display: flex;
+    width: 100%;
+  }
+  .newsletter-input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    background: #fff;
+    color: #333;
+    font-size: 13.5px;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+  }
+  .newsletter-submit-btn {
+    padding: 0 32px;
+    background: #4a90e2;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .newsletter-submit-btn:hover {
+    background: #357abd;
+  }
+
+  @media (max-width: 992px) {
+    .floating-testimonial-card {
+      grid-template-columns: 1fr;
+    }
+    .testimonial-img-side {
+      min-height: 280px;
+    }
+    .testimonial-content-side {
+      padding: 40px 30px;
+    }
+    .newsletter-bar-row {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="top-bar">
+  <div class="inner">
+    <div class="top-left">
+      <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+      <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+      <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+    </div>
+    <div class="top-socials">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+</div>
+
+
+<div class="header">
+  <div class="inner">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+      <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+      <div class="logo-text">
+        <h2>Mediz</h2>
+        <span>Medical Center</span>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Trusted By</strong>
+          <span>120,000+ People</span>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Best Hospital</strong>
+          <span>U.K. News</span>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Number #1</strong>
+          <span>Clinic in London</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<nav class="navbar">
+  <div class="inner">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="nav-dropdown">
+        <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+        <div class="dropdown-menu">
+          <a href="our services.html">Our Services</a>
+        </div>
+      </div>
+      <div class="nav-dropdown mega-dropdown-trigger active">
+        <a href="our services.html" class="active">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+        <div class="mega-dropdown-menu">
+          
+          <div class="mega-brand-col">
+            <div class="mega-brand-img"></div>
+            <div class="mega-brand-logo">
+              <i class="fa-solid fa-staff-snake"></i>
+              <span>Mediz</span>
+            </div>
+            <p>One of the first major discoveries relevant to the field of pulmonology was the discovery</p>
+          </div>
+          
+          <div class="mega-links-col">
+            <h3>Our Services</h3>
+            <div class="mega-links-list">
+              <a href="lung disease.html">Lung Diseases</a>
+              <a href="our services.html">Heart Diseases</a>
+              <a href="our services.html">Orthopaedic</a>
+              <a href="our services.html">General Surgery</a>
+              <a href="our services.html">Eye Care</a>
+              <a href="our services.html">Dental Service</a>
+              <a href="our services.html">Sport Injury</a>
+            </div>
+          </div>
+          
+          <div class="mega-links-col">
+            <h3>Sub Services</h3>
+            <div class="mega-links-list">
+              <a href="lumber.html">Lumbar Discectomy</a>
+              <a href="#">Endoscopy</a>
+              <a href="#">Elbow Arthroscopy</a>
+              <a href="#">Colorectal</a>
+              <a href="#">Knee Arthroscopy</a>
+              <a href="#">Hemorrhoids</a>
+              <a href="#">Cardio Oncology</a>
+            </div>
+          </div>
+          
+          <div class="mega-links-col">
+            <h3>Service Listing Style</h3>
+            <div class="mega-links-list">
+              <a href="our services.html">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="ourdoctors.html">Our Doctors</a>
+      <a href="pages.html">Pages</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="#" class="nav-contact-btn">Contact Now</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="services-hero-section">
+  <div class="services-hero-inner">
+    <h1>Our Services</h1>
+    <p>Detail about our services</p>
+    <div class="services-breadcrumb">
+      <a href="index.html">Home</a> <span>&gt;</span> <a href="our services.html">Our Services</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="services-intro-section">
+  <div class="inner">
+    <div class="services-intro-header">
+      <div class="services-intro-left">
+        <h2>We Provide High Quality Services</h2>
+        <span class="intro-lead">Although pulmonary medicine only began to evolve as a medical specialty in the 1950s.</span>
+      </div>
+      <div class="services-intro-right">
+        <p>One of the first major discoveries relevant to the field of pulmonology was the discovery of pulmonary circulation. Originally, it was thought that blood reaching the right side of the heart passed through small 'pores' in the septum into the left side to be oxygenated, as theorized by Galen; however, the discovery of pulmonary circulation disproves this theory.</p>
+      </div>
+    </div>
+    
+    <div class="services-intro-grid">
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-lungs"></i></div>
+        <h3>Lung Diseases</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Heart Diseases</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+        <h3>Orthopaedic</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-stethoscope"></i></div>
+        <h3>General Surgery</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-pills"></i></div>
+        <h3>Pharmacy</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-kit-medical"></i></div>
+        <h3>Sports Injury</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-temperature-three-quarters"></i></div>
+        <h3>Fever & Flu</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-tooth"></i></div>
+        <h3>Dental Service</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+      
+      
+      <div class="services-intro-item">
+        <div class="item-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>Eye Care</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="item-link">Learn More &nbsp;&rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-testimonial-section">
+  <div class="section-blue-bg"></div>
+  <div class="newsl-testimonial-inner">
+    
+    
+    <div class="floating-testimonial-card">
+      <div class="testimonial-img-side"></div>
+      <div class="testimonial-content-side">
+        <div class="testimonial-quote-icon">
+          <i class="fa-solid fa-quote-left"></i>
+        </div>
+        <p>Historically, drugs were discovered through identifying the active ingredient from traditional remedies or by serendipitous discovery. Later chemical libraries of synthetic small molecules.</p>
+        <h4 class="testimonial-author">Mildred Payne</h4>
+        <span class="testimonial-role">Allergist</span>
+      </div>
+    </div>
+    
+    
+    <div class="newsletter-bar-row">
+      <div class="newsletter-left">
+        <h3>Subscribe to our newsletter</h3>
+        <p>Community Memorial Hospital is the ONLY hospital in the state of New York to achieve One of Healthgrades America's 100 Best Hospitals for Joint Replacement in 2016.</p>
+      </div>
+      <div class="newsletter-right">
+        <form class="newsletter-right-form" onsubmit="return false">
+          <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+          <button type="submit" class="newsletter-submit-btn">SUBSCRIBE</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<footer class="mediz-light-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+          <div class="f-logo-text">
+            <h2>Mediz</h2>
+            <span>Medical Center</span>
+          </div>
+        </div>
+        <div class="footer-address">
+          <p>Box 3233</p>
+          <p>1810 King's Way</p>
+          <p>King Street, 5th Avenue, New York</p>
+        </div>
+        <div class="footer-contact-info">
+          <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+          <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+        </div>
+      </div>
+      
+      
+      <div class="footer-col links-col">
+        <h3>About Us</h3>
+        <div class="footer-links-list">
+          <a href="#">&rarr; Our Mission &amp; Values</a>
+          <a href="#">&rarr; Leadership</a>
+          <a href="#">&rarr; Transformation</a>
+          <a href="#">&rarr; Awards</a>
+          <a href="#">&rarr; Diversity is Our Specialty</a>
+          <a href="#">&rarr; Publications &amp; Reports</a>
+          <a href="#">&rarr; Policies &amp; Procedures</a>
+        </div>
+      </div>
+      
+      
+      <div class="footer-col links-col">
+        <h3>Our Services</h3>
+        <div class="footer-links-list">
+          <a href="our services.html">&rarr; Lung Diseases</a>
+          <a href="our services.html">&rarr; Orthopaedic</a>
+          <a href="our services.html">&rarr; Pharmacy</a>
+          <a href="our services.html">&rarr; Sport Injury</a>
+          <a href="our services.html">&rarr; Heart</a>
+          <a href="our services.html">&rarr; Dental Service</a>
+        </div>
+      </div>
+      
+      
+      <div class="footer-col hours-col">
+        <h3>Hospital Hours</h3>
+        <div class="footer-hours-list">
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Monday - Friday</span>
+            <span class="hours-label">08:00 - 20:00</span>
+          </div>
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Saturday</span>
+            <span class="hours-label">09:00 - 18:00</span>
+          </div>
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Sunday</span>
+            <span class="hours-label">09:00 - 18:00</span>
+          </div>
+        </div>
+        <div class="emergency-badge">
+          <span>Emergency : 24 hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="footer-copyright-bar">
+    <div class="inner copyright-inner">
+      <div class="copyright-flex">
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

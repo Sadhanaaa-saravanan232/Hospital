@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Gallery – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+.gallery-hero {
+      padding: 90px 0 50px;
+      background: linear-gradient(rgba(26,60,160,0.80), rgba(26,60,160,0.80)),
+                  url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=1600&q=80') center/cover;
+      color: #fff;
+    }
+    .gallery-hero-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+    .gallery-hero h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+    .hero-breadcrumb {
+      font-size: 12.5px; color: rgba(255,255,255,0.7);
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; margin-top: 36px;
+    }
+    .hero-breadcrumb a { color: #fff; text-decoration: none; }
+    .hero-breadcrumb span { margin: 0 8px; color: rgba(255,255,255,0.45); }
+
+.gallery-section { padding: 70px 0 90px; background: #fff; }
+    .gallery-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+
+    .gallery-heading {
+      text-align: center; margin-bottom: 40px;
+    }
+    .gallery-heading h2 {
+      font-size: 22px; font-weight: 700; color: #1a2340; margin-bottom: 4px;
+    }
+    .gallery-heading .sub-title {
+      display: block; font-size: 12px; font-weight: 400;
+      color: #999; letter-spacing: 0.5px;
+    }
+
+.gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 6px;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 280px; object-fit: cover; display: block;
+      transition: transform 0.5s cubic-bezier(0.25,1,0.5,1);
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+.gallery-grid-nospace {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .gallery-grid-nospace .gallery-item {
+      border-radius: 0;
+    }
+    .gallery-grid-nospace .gallery-item img {
+      border-radius: 0;
+    }
+
+.gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .zoom-icon {
+      color: #fff;
+      font-size: 22px;
+      transform: scale(0.7);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .gallery-item:hover .zoom-icon {
+      transform: scale(1);
+    }
+
+.gallery-scroll-container {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      scroll-behavior: smooth;
+    }
+    
+    .gallery-scroll-container::-webkit-scrollbar {
+      height: 4px;
+    }
+    .gallery-scroll-container::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 2px;
+    }
+    .gallery-scroll-container::-webkit-scrollbar-thumb {
+      background: #718096;
+      border-radius: 2px;
+    }
+    .gallery-scroll-container::-webkit-scrollbar-thumb:hover {
+      background: #4a5568;
+    }
+    .gallery-scroll-item {
+      flex: 0 0 360px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .gallery-scroll-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .gallery-scroll-item:hover img {
+      transform: scale(1.05);
+    }
+
+.gallery-overlay-caption {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
+    .gallery-scroll-item:hover .gallery-overlay-caption {
+      opacity: 1;
+    }
+    .gallery-overlay-caption h4 {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      transform: translateY(10px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .gallery-overlay-caption span {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transform: translateY(10px);
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1) 0.05s;
+    }
+    .gallery-scroll-item:hover .gallery-overlay-caption h4,
+    .gallery-scroll-item:hover .gallery-overlay-caption span {
+      transform: translateY(0);
+    }
+
+.lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 85vw; max-height: 85vh; border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute; top: 25px; right: 30px;
+      width: 44px; height: 44px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 20px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+    .lightbox-prev, .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 18px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .lightbox-prev { left: 25px; }
+    .lightbox-next { right: 25px; }
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.25); }
+    .lightbox-caption {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      color: #fff; font-size: 14px; font-weight: 600; text-align: center;
+      background: rgba(0,0,0,0.5); padding: 8px 24px; border-radius: 30px;
+    }
+
+@media (max-width: 900px) {
+      .gallery-grid, .gallery-grid-nospace { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { gap: 16px; }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid, .gallery-grid-nospace { grid-template-columns: 1fr; }
+      .gallery-grid { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+<div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctors</a>
+        <div class="nav-dropdown active">
+          <a href="pages.html" class="active">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+<section class="gallery-hero">
+    <div class="gallery-hero-inner">
+      <h1>Gallery</h1>
+      <div class="hero-breadcrumb">
+        <a href="index.html">Home</a><span>&gt;</span>
+        <a href="pages.html">Pages</a><span>&gt;</span>
+        <a href="gallery.html">Gallery</a>
+      </div>
+    </div>
+  </section>
+
+<section class="gallery-section" style="padding: 80px 0 60px;">
+    <div class="gallery-inner">
+
+      <div class="gallery-heading" style="margin-bottom: 50px;">
+        <h2 style="font-size: 26px; font-weight: 700; color: #1a2340; margin-bottom: 6px;">Grid Style</h2>
+        <span class="sub-title" style="display: block; font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 1.5px;">With space</span>
+      </div>
+
+<div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-item" data-category="surgery" data-title="Medical Instruments">
+          <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80" alt="Medical Instruments">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="patient" data-title="Eye Care Consultation">
+          <img src="images/eye.jpg" alt="Eye Care">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="facility" data-title="Emergency Ambulance">
+          <img src="images/ambulance.png" alt="Ambulance">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="facility" data-title="Laboratory Research">
+          <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80" alt="Laboratory">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<section class="gallery-section" style="padding: 60px 0 90px; border-top: 1px solid #eee;">
+    <div class="gallery-inner">
+
+      <div class="gallery-heading" style="margin-bottom: 50px;">
+        <h2 style="font-size: 26px; font-weight: 700; color: #1a2340; margin-bottom: 6px;">Grid Style</h2>
+        <span class="sub-title" style="display: block; font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 1.5px;">Without space</span>
+      </div>
+
+<div class="gallery-grid-nospace" id="galleryGridNoSpace">
+
+        <div class="gallery-item" data-category="facility" data-title="Modern Hospital Lobby">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="Hospital Lobby">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="facility" data-title="Advanced MRI Suite">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80" alt="MRI Suite">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="patient" data-title="Pediatric Ward">
+          <img src="images/machine.png" alt="Pediatric Ward">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="surgery" data-title="Operation Theatre">
+          <img src="images/machine2.png" alt="Operation Theatre">
+          <div class="gallery-overlay">
+            <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<section class="gallery-section" style="padding: 60px 0 90px; border-top: 1px solid #eee;">
+    <div class="gallery-inner">
+
+      <div class="gallery-heading" style="margin-bottom: 50px;">
+        <h2 style="font-size: 26px; font-weight: 700; color: #1a2340; margin-bottom: 6px;">Horizontal Scrolling</h2>
+        <span class="sub-title" style="display: block; font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 1.5px;">Hover With Center Caption</span>
+      </div>
+
+<div class="gallery-scroll-container" id="galleryScroll">
+
+        <div class="gallery-item gallery-scroll-item" data-category="surgery" data-title="MRI Diagnosis">
+          <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=800&q=80" alt="MRI Diagnosis">
+          <div class="gallery-overlay-caption">
+            <h4>MRI Diagnosis</h4>
+            <span>Diagnostics</span>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-scroll-item" data-category="surgery" data-title="X-Ray Assessment">
+          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=800&q=80" alt="X-Ray Assessment">
+          <div class="gallery-overlay-caption">
+            <h4>X-Ray Assessment</h4>
+            <span>Analysis</span>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-scroll-item" data-category="patient" data-title="Lumbar Therapy">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Lumbar Therapy">
+          <div class="gallery-overlay-caption">
+            <h4>Lumbar Therapy</h4>
+            <span>Therapy</span>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-scroll-item" data-category="surgery" data-title="Microbiology Lab">
+          <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80" alt="Microbiology Lab">
+          <div class="gallery-overlay-caption">
+            <h4>Microbiology Lab</h4>
+            <span>Research</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-prev" id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-next" id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
+    <img src="" alt="" id="lightboxImg">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+<footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCaption = document.getElementById('lightboxCaption');
+      const items = document.querySelectorAll('.gallery-item');
+      let currentLbIndex = 0;
+
+      function getVisibleItems() {
+        return [...items];
+      }
+
+      items.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          currentLbIndex = idx;
+          openLightbox(item);
+        });
+      });
+
+      function openLightbox(item) {
+        lbImg.src = item.querySelector('img').src;
+        lbCaption.textContent = item.dataset.title || '';
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('lightboxPrev').addEventListener('click', () => {
+        const visible = getVisibleItems();
+        currentLbIndex = (currentLbIndex - 1 + visible.length) % visible.length;
+        openLightbox(visible[currentLbIndex]);
+      });
+
+      document.getElementById('lightboxNext').addEventListener('click', () => {
+        const visible = getVisibleItems();
+        currentLbIndex = (currentLbIndex + 1) % visible.length;
+        openLightbox(visible[currentLbIndex]);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+      });
+    });
+  </script>
+</body>
+</html>

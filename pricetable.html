@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Price Table – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+    
+    .page-hero {
+      padding: 120px 0 100px;
+      background: linear-gradient(rgba(26,60,160,0.85), rgba(26,60,160,0.85)),
+                  url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1600&q=80') center/cover;
+      color: #fff;
+      text-align: center;
+    }
+    .page-hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 15px; }
+    .page-hero p { font-size: 16px; color: rgba(255,255,255,0.8); }
+
+    
+    .price-table-section {
+      padding: 90px 0;
+      background: #f4f6f9;
+    }
+    .inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+    
+    .price-table-header {
+      max-width: 900px;
+      margin-bottom: 60px;
+    }
+    .price-table-header .sub-title {
+      display: block; font-size: 11px; font-weight: 500; color: #888;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .price-table-header h2 {
+      font-size: 28px; font-weight: 700; color: #1a2340; margin-bottom: 20px;
+    }
+    .price-table-header p {
+      font-size: 13px; line-height: 1.8; color: #666;
+    }
+
+    .price-table-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .price-card {
+      background: #fff;
+      text-align: center;
+      border: 1px solid #eef2f6;
+    }
+
+    .price-card.featured {
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      transform: scale(1.05);
+      z-index: 2;
+      border: none;
+    }
+
+    .price-card-header {
+      padding: 40px 20px;
+      color: #fff;
+    }
+    .price-card-header.dark {
+      background: #3c3c3c;
+    }
+    .price-card-header.blue {
+      background: #4a8deb;
+    }
+    .price-card-header .icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .price-card-header h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+    .price-card-header span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .price-amount {
+      padding: 30px 0;
+      border-bottom: 1px solid #eef2f6;
+      background: #fdfdfd;
+    }
+    .price-amount .currency {
+      font-size: 18px;
+      vertical-align: top;
+      margin-right: 2px;
+      color: #333;
+    }
+    .price-amount .amount {
+      font-size: 48px;
+      font-weight: 300;
+      color: #333;
+      line-height: 1;
+    }
+    .price-amount .period {
+      font-size: 12px;
+      color: #999;
+      margin-left: 2px;
+    }
+
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .price-features li {
+      padding: 15px 0;
+      font-size: 12px;
+      color: #666;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .price-features li i {
+      font-size: 10px;
+      color: #333;
+      margin-right: 8px;
+    }
+
+    .price-footer {
+      padding: 35px 0;
+      background: #fdfdfd;
+    }
+    .price-footer a {
+      display: inline-block;
+      padding: 12px 30px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .price-footer a.btn-dark {
+      background: #3c3c3c;
+      color: #fff;
+    }
+    .price-footer a.btn-dark:hover {
+      background: #222;
+    }
+    .price-footer a.btn-blue {
+      background: #4a8deb;
+      color: #fff;
+    }
+    .price-footer a.btn-blue:hover {
+      background: #3574d0;
+    }
+
+    
+    .plain-price-section {
+      padding: 90px 0;
+      background: linear-gradient(rgba(26,60,160,0.85), rgba(26,60,160,0.85)),
+                  url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=80') center/cover fixed;
+      color: #fff;
+    }
+    .plain-price-section .price-table-header {
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+    .plain-price-section .price-table-header h2 {
+      color: #fff;
+    }
+    .plain-price-section .price-table-header .sub-title {
+      color: rgba(255,255,255,0.7);
+    }
+    .plain-price-section .price-table-header p {
+      color: rgba(255,255,255,0.8);
+    }
+    .plain-price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .plain-price-grid .price-card {
+      border: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    
+    @media (max-width: 900px) {
+      .price-table-grid, .plain-price-grid { grid-template-columns: 1fr; gap: 30px; }
+      .price-card.featured { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctors</a>
+        <div class="nav-dropdown active">
+          <a href="pages.html" class="active">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="page-hero">
+    <div class="inner">
+      <h1>Price Table</h1>
+      <p>Theme's Elements</p>
+    </div>
+  </section>
+
+  
+  <section class="price-table-section">
+    <div class="inner">
+      <div class="price-table-header">
+        <span class="sub-title">Example of price table</span>
+        <h2>Price Table With Featured</h2>
+        <p>A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere tranquil existence, that I neglect my talents. I should be incapable of drawing a single stroke at the present moment.</p>
+      </div>
+
+      <div class="price-table-grid">
+        
+        <div class="price-card">
+          <div class="price-card-header dark">
+            <div class="icon"><i class="fa-regular fa-lightbulb"></i></div>
+            <h4>STARTER PLAN</h4>
+            <span>Suitable for starter</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">9.90</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-dark">LEARN MORE</a>
+          </div>
+        </div>
+
+        
+        <div class="price-card featured">
+          <div class="price-card-header blue">
+            <div class="icon"><i class="fa-solid fa-cube"></i></div>
+            <h4>ADVANCED PLAN</h4>
+            <span>Suitable for profession</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">20</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-blue">LEARN MORE</a>
+          </div>
+        </div>
+
+        
+        <div class="price-card">
+          <div class="price-card-header dark">
+            <div class="icon"><i class="fa-solid fa-cubes"></i></div>
+            <h4>ENTERPRISE PLAN</h4>
+            <span>Suitable for corporate</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">50</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-dark">LEARN MORE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="plain-price-section">
+    <div class="inner">
+      <div class="price-table-header">
+        <span class="sub-title">Example of price table</span>
+        <h2>Plain Price Table</h2>
+        <p>A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere tranquil existence, that I neglect my talents. I should be incapable of drawing a single stroke at the present moment.</p>
+      </div>
+
+      <div class="plain-price-grid">
+        
+        <div class="price-card">
+          <div class="price-card-header dark">
+            <div class="icon"><i class="fa-regular fa-lightbulb"></i></div>
+            <h4>STARTER PLAN</h4>
+            <span>Suitable for starter</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">9.90</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-dark">LEARN MORE</a>
+          </div>
+        </div>
+
+        
+        <div class="price-card">
+          <div class="price-card-header dark">
+            <div class="icon"><i class="fa-solid fa-cube"></i></div>
+            <h4>ADVANCED PLAN</h4>
+            <span>Suitable for profession</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">20</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-dark">LEARN MORE</a>
+          </div>
+        </div>
+
+        
+        <div class="price-card">
+          <div class="price-card-header dark">
+            <div class="icon"><i class="fa-solid fa-cubes"></i></div>
+            <h4>ENTERPRISE PLAN</h4>
+            <span>Suitable for corporate</span>
+          </div>
+          <div class="price-amount">
+            <span class="currency">$</span><span class="amount">50</span><span class="period">/ MO</span>
+          </div>
+          <ul class="price-features">
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+            <li><i class="fa-solid fa-check"></i> List item here</li>
+          </ul>
+          <div class="price-footer">
+            <a href="#" class="btn-dark">LEARN MORE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Contact Us – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; }
+
+    
+    .contact-hero {
+      min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: linear-gradient(rgba(26,60,160,0.78), rgba(26,60,160,0.78)),
+                  url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1600&q=80') center/cover;
+      padding: 120px 30px 70px;
+      color: #fff;
+    }
+    .contact-hero h1 {
+      font-size: 48px; font-weight: 700;
+      letter-spacing: -0.5px; margin-bottom: 10px;
+    }
+    .contact-hero p {
+      font-size: 15px; color: rgba(255,255,255,0.85); font-weight: 400;
+    }
+
+    
+    .contact-info-bar {
+      background: #1a1a1a;
+      padding: 60px 0;
+    }
+    .info-bar-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 40px;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 40px;
+    }
+    
+    @keyframes fadeIn {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeSlideUp {
+      0%   { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-col { padding: 0 10px; }
+
+    
+    .info-col .info-col-icon,
+    .info-col h4,
+    .info-col p,
+    .info-col a {
+      opacity: 0;
+    }
+
+    
+    .info-col.in-view .info-col-icon {
+      animation: fadeIn 0.7s ease 0.05s both;
+    }
+    .info-col.in-view h4 {
+      animation: fadeSlideUp 0.6s ease 0.25s both;
+    }
+    .info-col.in-view p {
+      animation: fadeSlideUp 0.6s ease 0.4s both;
+    }
+    .info-col.in-view a {
+      animation: fadeSlideUp 0.6s ease 0.55s both;
+    }
+
+    .info-col-icon {
+      font-size: 28px; color: #fff;
+      margin-bottom: 18px; display: block;
+    }
+    .info-col h4 {
+      font-size: 16px; font-weight: 700;
+      color: #fff; margin-bottom: 14px;
+    }
+    .info-col p {
+      font-size: 12.5px; line-height: 1.85;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 14px;
+    }
+    .info-col a {
+      font-size: 13px; font-weight: 600;
+      color: #4d8ef0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .info-col a:hover { color: #7ab0ff; }
+
+    
+    .simple-form-section {
+      background: #f2f2f2;
+      padding: 70px 30px;
+      text-align: center;
+    }
+    .simple-form-section h2 {
+      font-size: 24px; font-weight: 700;
+      color: #1a2340; margin-bottom: 6px;
+    }
+    .simple-form-section .sfs-sub {
+      font-size: 13px; color: #999;
+      margin-bottom: 36px;
+    }
+    .simple-form {
+      max-width: 560px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .simple-form input,
+    .simple-form textarea {
+      width: 100%; padding: 13px 18px;
+      background: #fff; border: 1px solid #dde4ee;
+      border-radius: 3px; font-family: 'Poppins', sans-serif;
+      font-size: 13px; color: #444; outline: none;
+      transition: border-color 0.2s;
+    }
+    .simple-form input:focus,
+    .simple-form textarea:focus { border-color: #1a4fa0; }
+    .simple-form input::placeholder,
+    .simple-form textarea::placeholder { color: #bbb; }
+    .simple-form textarea { resize: none; height: 120px; }
+    .simple-send-btn {
+      width: 100%; padding: 14px 0;
+      background: #1a4fa0; color: #fff;
+      border: none; border-radius: 3px;
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      cursor: pointer; font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+    .simple-send-btn:hover { background: #133a75; }
+
+    
+    .map-section iframe {
+      width: 100%; height: 280px; border: none; display: block;
+    }
+
+    
+    .social-icons-bar {
+      padding: 22px 0;
+      background: #fff;
+      text-align: center;
+      border-top: 1px solid #f0f0f0;
+    }
+    .social-icons-bar a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px;
+      color: #888; font-size: 14px;
+      margin: 0 6px;
+      transition: color 0.2s;
+    }
+    .social-icons-bar a:hover { color: #1a4fa0; }
+    .contact-form-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 40px;
+      display: grid; grid-template-columns: 1fr 400px;
+      gap: 60px; align-items: start;
+    }
+    .form-heading h2 {
+      font-size: 28px; font-weight: 700; color: #1a2340;
+      margin-bottom: 10px;
+    }
+    .form-divider {
+      width: 36px; height: 3px; background: #1a4fa0;
+      border-radius: 2px; margin-bottom: 18px;
+    }
+    .form-heading p {
+      font-size: 13px; line-height: 1.85; color: #888;
+      margin-bottom: 30px;
+    }
+    .contact-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%; padding: 13px 18px;
+      background: #fff; border: 1px solid #e4eaf2;
+      border-radius: 4px; font-family: 'Poppins', sans-serif;
+      font-size: 12.5px; color: #444; outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: #1a4fa0; }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #bbb; }
+    .contact-form .full { grid-column: span 2; }
+    .contact-form textarea { resize: none; height: 130px; }
+    .contact-form-btn {
+      grid-column: span 2;
+      padding: 14px 0; background: #1a4fa0; color: #fff;
+      border: none; border-radius: 4px; cursor: pointer;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+    .contact-form-btn:hover { background: #133a75; }
+
+    
+    .form-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar-info-card {
+      background: #fff; border: 1px solid #eef2f6;
+      border-radius: 6px; padding: 24px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .s-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #eef3fb; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .s-icon i { font-size: 16px; color: #1a4fa0; }
+    .s-text h5 { font-size: 13.5px; font-weight: 700; color: #1a2340; margin-bottom: 5px; }
+    .s-text p { font-size: 12px; line-height: 1.75; color: #888; }
+    .emergency-info-card {
+      background: linear-gradient(135deg, #1a4fa0, #1660c7);
+      border-radius: 6px; padding: 24px 22px; color: #fff;
+    }
+    .emergency-info-card h5 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .emergency-info-card p { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.75; margin-bottom: 12px; }
+    .em-phone { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .em-phone i { font-size: 14px; }
+
+    
+    .map-section iframe {
+      width: 100%; height: 380px; border: none;
+      display: block; filter: grayscale(15%);
+    }
+
+    
+    @media (max-width: 900px) {
+      .info-bar-inner { grid-template-columns: 1fr; gap: 30px; }
+      .contact-form-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .full, .contact-form-btn { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctors</a>
+        <div class="nav-dropdown active">
+          <a href="pages.html">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="contact-hero">
+    <div>
+      <h1>Contact Us</h1>
+      <p>Get Intouch</p>
+    </div>
+  </section>
+
+  
+  <div class="contact-info-bar">
+    <div class="info-bar-inner">
+
+      
+      <div class="info-col">
+        <i class="fa-solid fa-phone info-col-icon"></i>
+        <h4>Phone</h4>
+        <p>A wonderful serenity has taken possession of my entire soul, like these.</p>
+        <a href="tel:+12345-2345">+1-2345-2345</a>
+      </div>
+
+      
+      <div class="info-col">
+        <i class="fa-regular fa-envelope info-col-icon"></i>
+        <h4>Email</h4>
+        <p>A wonderful serenity has taken possession of my entire soul, like these.</p>
+        <a href="mailto:test@gmail.com">test@gmail.com</a>
+      </div>
+
+      
+      <div class="info-col">
+        <i class="fa-solid fa-location-arrow info-col-icon"></i>
+        <h4>Location</h4>
+        <p>4 ryt. Rowing Street, The Grand Avenue, Liverpool, US 33342</p>
+        <a href="https://maps.google.com" target="_blank">View On Google Map</a>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <section class="simple-form-section">
+    <h2>Leave us your info</h2>
+    <p class="sfs-sub">and we will get back to you.</p>
+    <form class="simple-form" onsubmit="return false">
+      <input type="text" placeholder="Name*" required>
+      <input type="email" placeholder="Email*" required>
+      <textarea placeholder="Message*" required></textarea>
+      <button type="submit" class="simple-send-btn">Send</button>
+    </form>
+  </section>
+
+  
+  <section class="map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976397304603!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Mediz Medical Center Location">
+    </iframe>
+  </section>
+
+  
+  <div class="social-icons-bar">
+    <a href="#"><i class="fa-regular fa-envelope"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+    <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+  </div>
+
+  
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Fade-in icons and content when scrolled into view
+    (function () {
+      var cols = document.querySelectorAll('.info-col');
+      if (!cols.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var idx = Array.prototype.indexOf.call(cols, entry.target);
+            setTimeout(function () {
+              entry.target.classList.add('in-view');
+            }, idx * 150);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      cols.forEach(function (col) {
+        observer.observe(col);
+      });
+    })();
+  </script>
+</body>
+</html>

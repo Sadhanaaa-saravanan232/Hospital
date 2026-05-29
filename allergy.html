@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Allergy Department – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+
+    .doctors-hero {
+      padding: 110px 0 60px;
+      background: linear-gradient(rgba(26,79,160,0.87), rgba(26,79,160,0.87)),
+                  url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&q=80') center/cover;
+      color: #fff;
+    }
+    .doctors-hero-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+    .doctors-hero h1 { font-size: 46px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .doctors-hero p { font-size: 15px; color: rgba(255,255,255,0.88); margin-bottom: 45px; }
+    .hero-breadcrumb {
+      font-size: 13px; color: rgba(255,255,255,0.7);
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px;
+    }
+    .hero-breadcrumb a { color: #fff; }
+    .hero-breadcrumb span { margin: 0 8px; color: rgba(255,255,255,0.45); }
+
+    .doctors-section { padding: 60px 0 80px; background: #fff; }
+    .doctors-inner { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+
+  
+    .doc-filter-tabs {
+      display: flex; align-items: center; justify-content: center;
+      gap: 36px; margin-bottom: 45px;
+      border-bottom: 1px solid #eee; padding-bottom: 0;
+    }
+    .doc-tab {
+      font-size: 11.5px; font-weight: 600; color: #aaa;
+      letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; padding-bottom: 14px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: 'Poppins', sans-serif;
+      position: relative; top: 1px;
+    }
+    .doc-tab:hover { color: #1a4fa0; }
+    .doc-tab.active { color: #1a4fa0; border-bottom: 2px solid #1a4fa0; }
+
+
+    .doc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+
+   
+    .doc-card {
+      background: #fff; border: 1px solid #e8edf4;
+      border-radius: 4px; overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .doc-card:hover { box-shadow: 0 12px 35px rgba(26,79,160,0.1); transform: translateY(-4px); }
+    .doc-photo { width: 100%; height: 260px; background-size: cover; background-position: center top; display: block; }
+    .doc-body { padding: 20px 22px 22px; text-align: center; border-top: 1px solid #f0f4f8; }
+    .doc-body h4 { font-size: 14.5px; font-weight: 700; color: #1a4fa0; margin-bottom: 6px; }
+    .doc-body .dep { font-size: 11.5px; color: #999; font-weight: 400; font-style: italic; }
+
+    @media (max-width: 900px) { .doc-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 560px) { .doc-grid { grid-template-columns: 1fr; } .doc-filter-tabs { gap: 16px; flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html" class="active">Our Doctors</a>
+        <div class="nav-dropdown">
+          <a href="#">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="doctors-hero">
+    <div class="doctors-hero-inner">
+      <h1>Meet Our Doctors</h1>
+      <p>Only best doctors here</p>
+      <div class="hero-breadcrumb">
+        <a href="index.html">Home</a><span>&gt;</span>
+        <a href="ourdoctors.html">Our Doctors</a><span>&gt;</span>
+        <a href="allergy.html">Allergy</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="doctors-section">
+    <div class="doctors-inner">
+
+      <div class="doc-filter-tabs">
+        <button class="doc-tab" onclick="filterDocs(this,'all')">All</button>
+        <button class="doc-tab active" onclick="filterDocs(this,'allergist')">Allergist</button>
+        <button class="doc-tab" onclick="filterDocs(this,'anesthesiologist')">Anesthesiology</button>
+        <button class="doc-tab" onclick="filterDocs(this,'endocrinologist')">Endocrinologist</button>
+        <button class="doc-tab" onclick="filterDocs(this,'neurosurgeon')">Neurosurgeon</button>
+      </div>
+
+
+      <div class="doc-grid" id="docGrid">
+
+        <div class="doc-card" data-dept="anesthesiologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Joshua Clark</h4>
+            <div class="dep">Anesthesiologist</div>
+          </div>
+        </div>
+
+   
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Thomas Paul</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+ 
+        <div class="doc-card" data-dept="neurosurgeon">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Tyler Kyle</h4>
+            <div class="dep">Neurosurgeon</div>
+          </div>
+        </div>
+
+       
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1594824813573-246434de83fb?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Emma Bunton</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+        <div class="doc-card" data-dept="neurosurgeon">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Emily Haden</h4>
+            <div class="dep">Neurosurgeon</div>
+          </div>
+        </div>
+
+        
+        <div class="doc-card" data-dept="anesthesiologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80');"></div>
+          <div class="doc-body">
+            <h4>Steven Jacob</h4>
+            <div class="dep">Anesthesiologist</div>
+          </div>
+        </div>
+
+        <div class="doc-card" data-dept="endocrinologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80'); filter:saturate(0.75) brightness(1.05);"></div>
+          <div class="doc-body">
+            <h4>Michael Brown</h4>
+            <div class="dep">Endocrinologist</div>
+          </div>
+        </div>
+
+        <div class="doc-card" data-dept="allergist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1594824813573-246434de83fb?w=500&q=80'); filter:hue-rotate(15deg);"></div>
+          <div class="doc-body">
+            <h4>Rachel Green</h4>
+            <div class="dep">Allergist</div>
+          </div>
+        </div>
+
+     
+        <div class="doc-card" data-dept="endocrinologist">
+          <div class="doc-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80'); filter:hue-rotate(30deg) brightness(1.1);"></div>
+          <div class="doc-body">
+            <h4>Laura Mitchell</h4>
+            <div class="dep">Endocrinologist</div>
+          </div>
+        </div>
+
+      </div><!-- /doc-grid -->
+    </div>
+  </section>
+
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    
+    function filterDocs(btn, dept) {
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.doc-card').forEach(card => {
+        card.style.display = (dept === 'all' || card.dataset.dept === dept) ? '' : 'none';
+      });
+    }
+
+ 
+    document.addEventListener('DOMContentLoaded', function () {
+      const allergistTab = document.querySelector('.doc-tab.active');
+      if (allergistTab) {
+        filterDocs(allergistTab, 'allergist');
+      }
+    });
+  </script>
+</body>
+</html>

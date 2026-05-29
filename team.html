@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Team – Mediz Medical Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+    
+    .team-hero {
+      padding: 90px 0 50px;
+      background: linear-gradient(rgba(26,60,160,0.80), rgba(26,60,160,0.80)),
+                  url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=1600&q=80') center/cover;
+      color: #fff;
+    }
+    .team-hero-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+    .team-hero h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+    .hero-breadcrumb {
+      font-size: 12.5px; color: rgba(255,255,255,0.7);
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; margin-top: 36px;
+    }
+    .hero-breadcrumb a { color: #fff; text-decoration: none; }
+    .hero-breadcrumb span { margin: 0 8px; color: rgba(255,255,255,0.45); }
+
+    
+    .team-section { padding: 70px 0 90px; background: #fff; }
+    .team-inner { max-width: 1140px; margin: 0 auto; padding: 0 30px; }
+
+    .personnel-heading {
+      font-size: 20px; font-weight: 700;
+      color: #1a2340; margin-bottom: 36px;
+    }
+
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    
+    .team-card { background: #fff; }
+
+    .team-photo {
+      width: 100%; height: 240px;
+      background-size: cover;
+      background-position: center top;
+      margin-bottom: 18px;
+    }
+
+    .team-body { text-align: left; }
+    .team-body h4 {
+      font-size: 14px; font-weight: 700;
+      color: #1a4fa0; margin-bottom: 4px;
+    }
+    .team-body .role {
+      font-size: 12px; color: #1a4fa0;
+      font-weight: 500; margin-bottom: 12px;
+    }
+    .team-body .bio {
+      font-size: 12px; line-height: 1.8;
+      color: #888; margin-bottom: 14px;
+    }
+    .team-socials {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .team-socials a {
+      font-size: 13px; color: #555;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .team-socials a:hover { color: #1a4fa0; }
+
+    
+    @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 560px) { .team-grid { grid-template-columns: 1fr; } }
+
+    
+    .personnel-4col-header-wrap {
+      background: #0f162a;
+      padding: 65px 20px 30px;
+      text-align: center;
+      color: #fff;
+    }
+    .personnel-4col-header-wrap .sub-title {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+    .personnel-4col-header-wrap h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .personnel-4col-header-wrap .header-line {
+      width: 28px;
+      height: 2px;
+      background: #fff;
+      margin: 0 auto;
+    }
+    .team-grid-nospace {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      width: 100%;
+      background: #0f162a;
+    }
+    .team-card-nospace {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+    }
+    .team-photo-nospace {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center top;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .team-card-nospace:hover .team-photo-nospace {
+      transform: scale(1.04);
+    }
+    .team-overlay-nospace {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(15, 22, 42, 0.95) 0%, rgba(15, 22, 42, 0.5) 25%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px 24px;
+      box-sizing: border-box;
+    }
+    .team-overlay-nospace h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .team-overlay-nospace .role {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+    }
+    
+    @media (max-width: 900px) {
+      .team-grid-nospace { grid-template-columns: repeat(2, 1fr); }
+      .team-card-nospace { height: 420px; }
+    }
+    @media (max-width: 560px) {
+      .team-grid-nospace { grid-template-columns: 1fr; }
+    }
+
+    
+    .carousel-section {
+      padding: 75px 0 95px;
+    }
+    .carousel-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 30px;
+      position: relative;
+    }
+    .carousel-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .carousel-header-text {
+      text-align: left;
+    }
+    .carousel-header-text .sub-title {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+    .carousel-header-text h2 {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .carousel-arrow {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 40px;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+    .carousel-card {
+      flex: 0 0 calc((100% - 80px) / 3);
+      box-sizing: border-box;
+    }
+    .carousel-photo {
+      width: 100%;
+      height: 320px;
+      background-size: cover;
+      background-position: center top;
+      margin-bottom: 18px;
+    }
+    .carousel-body {
+      text-align: left;
+    }
+    .carousel-body h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .carousel-body .role {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .carousel-divider {
+      width: 100%;
+      height: 1px;
+      margin-bottom: 14px;
+    }
+    .carousel-body .bio {
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .carousel-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .carousel-socials a {
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    
+    .carousel-section-light {
+      background: #fff;
+    }
+    .carousel-section-light .carousel-header-text .sub-title {
+      color: rgba(0, 0, 0, 0.35);
+    }
+    .carousel-section-light .carousel-header-text h2 {
+      color: #1a2340;
+    }
+    .carousel-section-light .carousel-arrow {
+      border-color: #e2e8f0;
+      background: #fff;
+      color: #1a4fa0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .carousel-section-light .carousel-arrow:hover {
+      background: #1a4fa0;
+      color: #fff;
+      border-color: #1a4fa0;
+    }
+    .carousel-section-light .carousel-arrow.disabled {
+      color: #cbd5e1;
+      border-color: #f1f5f9;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+    }
+    .carousel-section-light .carousel-card {
+      background: transparent;
+    }
+    .carousel-section-light .carousel-body h4 {
+      color: #1a4fa0;
+    }
+    .carousel-section-light .carousel-body .role {
+      color: #1a4fa0;
+    }
+    .carousel-section-light .carousel-divider {
+      background: #e2e8f0;
+    }
+    .carousel-section-light .carousel-body .bio {
+      color: #777;
+    }
+    .carousel-section-light .carousel-socials a {
+      color: #555;
+    }
+    .carousel-section-light .carousel-socials a:hover {
+      color: #1a4fa0;
+    }
+
+    
+    .carousel-section-dark {
+      background: #0f162a;
+    }
+    .carousel-section-dark .carousel-header-text .sub-title {
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .carousel-section-dark .carousel-header-text h2 {
+      color: #fff;
+    }
+    .carousel-section-dark .carousel-arrow {
+      border-color: #fff;
+      background: #fff;
+      color: #0f162a;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .carousel-section-dark .carousel-arrow:hover {
+      background: #1a4fa0;
+      color: #fff;
+      border-color: #1a4fa0;
+    }
+    .carousel-section-dark .carousel-arrow.disabled {
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.35);
+      border-color: transparent;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+    }
+    .carousel-section-dark .carousel-card {
+      background: transparent;
+    }
+    .carousel-section-dark .carousel-body h4 {
+      color: #fff;
+    }
+    .carousel-section-dark .carousel-body .role {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .carousel-section-dark .carousel-divider {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .carousel-section-dark .carousel-body .bio {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .carousel-section-dark .carousel-socials a {
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .carousel-section-dark .carousel-socials a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .carousel-card { flex: 0 0 calc((100% - 40px) / 2); }
+      .carousel-track { gap: 40px; }
+    }
+    @media (max-width: 560px) {
+      .carousel-card { flex: 0 0 100%; }
+      .carousel-track { gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="top-bar">
+    <div class="inner">
+      <div class="top-left">
+        <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+        <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+        <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+      </div>
+      <div class="top-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="header">
+    <div class="inner">
+      <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+        <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+        <div class="logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+      </div>
+      <div class="trust-badges">
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Trusted By</strong><span>120,000+ People</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Best Hospital</strong><span>U.K. News</span></div>
+        </div>
+        <div class="badge">
+          <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="b-text"><strong>Number #1</strong><span>Clinic in London</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="navbar">
+    <div class="inner">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="aboutus.html">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="our services.html">Our Services</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="lung disease.html">Lung Diseases</a>
+            <a href="lumber.html">Lumbar Discectomy</a>
+          </div>
+        </div>
+        <a href="ourdoctors.html">Our Doctors</a>
+        <div class="nav-dropdown active">
+          <a href="pages.html" class="active">Pages <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+          <div class="dropdown-menu">
+            <a href="pages.html">Contact</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="pricetable.html">Price Table</a>
+            <a href="maintanence.html">Maintenance</a>
+            <a href="comingsoon.html">Coming Soon</a>
+            <a href="#">404 Page</a>
+          </div>
+        </div>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="nav-contact-btn">Contact Now</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="team-hero">
+    <div class="team-hero-inner">
+      <h1>Our Team</h1>
+      <div class="hero-breadcrumb">
+        <a href="index.html">Home</a><span>&gt;</span>
+        <a href="pages.html">Pages</a><span>&gt;</span>
+        <a href="team.html">Team</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="team-section">
+    <div class="team-inner">
+      <h2 class="personnel-heading">Personnel 3 Columns</h2>
+
+      <div class="team-grid">
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+          <div class="team-body">
+            <h4>Joshua Clark</h4>
+            <div class="role">Anesthesiologist</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80');"></div>
+          <div class="team-body">
+            <h4>Steven Jacob</h4>
+            <div class="role">Anesthesiologist</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('images/allergyist.jpg');"></div>
+          <div class="team-body">
+            <h4>Emma Bunton</h4>
+            <div class="role">Allergist</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80');"></div>
+          <div class="team-body">
+            <h4>Emily Haden</h4>
+            <div class="role">Neurosurgeon</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80');"></div>
+          <div class="team-body">
+            <h4>Thomas Paul</h4>
+            <div class="role">Allergist</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="team-card">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+          <div class="team-body">
+            <h4>David James</h4>
+            <div class="role">Anesthesiologist</div>
+            <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="personnel-4col-header-wrap">
+    <span class="sub-title">Without Space</span>
+    <h2>Personnel 4 Columns</h2>
+    <div class="header-line"></div>
+  </section>
+
+  <div class="team-grid-nospace">
+    
+    <div class="team-card-nospace">
+      <div class="team-photo-nospace" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=80');"></div>
+      <div class="team-overlay-nospace">
+        <h4>Joshua Clark</h4>
+        <div class="role">Anesthesiologist</div>
+      </div>
+    </div>
+
+    
+    <div class="team-card-nospace">
+      <div class="team-photo-nospace" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80');"></div>
+      <div class="team-overlay-nospace">
+        <h4>Steven Jacob</h4>
+        <div class="role">Anesthesiologist</div>
+      </div>
+    </div>
+
+    
+    <div class="team-card-nospace">
+      <div class="team-photo-nospace" style="background-image:url('images/allergyist.jpg');"></div>
+      <div class="team-overlay-nospace">
+        <h4>Emma Bunton</h4>
+        <div class="role">Allergist</div>
+      </div>
+    </div>
+
+    
+    <div class="team-card-nospace">
+      <div class="team-photo-nospace" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80');"></div>
+      <div class="team-overlay-nospace">
+        <h4>Emily Haden</h4>
+        <div class="role">Neurosurgeon</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <section class="carousel-section carousel-section-light">
+    <div class="carousel-inner">
+      <div class="carousel-header-wrap">
+        <div class="carousel-header-text">
+          <span class="sub-title">Smooth Sliding Carousel</span>
+          <h2>Personnel With Carousel</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" id="prevBtnLight"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="carousel-arrow" id="nextBtnLight"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrackLight">
+          
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Emily Haden</h4>
+              <div class="role">Neurosurgeon</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Thomas Paul</h4>
+              <div class="role">Allergist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>David James</h4>
+              <div class="role">Anesthesiologist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Joshua Clark</h4>
+              <div class="role">Chief Medical Officer</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Steven Jacob</h4>
+              <div class="role">Senior Anaesthesiologist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1594824813573-246434de83fb?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Emma Bunton</h4>
+              <div class="role">Head of Cardiology</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="carousel-section carousel-section-dark">
+    <div class="carousel-inner">
+      <div class="carousel-header-wrap">
+        <div class="carousel-header-text">
+          <span class="sub-title">Divider, Excerpt, Social icon can be disabled</span>
+          <h2>Personnel With Carousel</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" id="prevBtnDark"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="carousel-arrow" id="nextBtnDark"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrackDark">
+          
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('images/radioligst.jpg');"></div>
+            <div class="carousel-body">
+              <h4>David James</h4>
+              <div class="role">Anesthesiologist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('images/neuroligst.jpg');"></div>
+            <div class="carousel-body">
+              <h4>Zhala Conner</h4>
+              <div class="role">Allergist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Nicholas Pepe</h4>
+              <div class="role">Allergist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Emily Haden</h4>
+              <div class="role">Neurosurgeon</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Joshua Clark</h4>
+              <div class="role">Chief Medical Officer</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="carousel-card">
+            <div class="carousel-photo" style="background-image:url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80');"></div>
+            <div class="carousel-body">
+              <h4>Steven Jacob</h4>
+              <div class="role">Senior Anaesthesiologist</div>
+              <div class="carousel-divider"></div>
+              <p class="bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarks.</p>
+              <div class="carousel-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="mediz-light-footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+            <div class="f-logo-text"><h2>Mediz</h2><span>Medical Center</span></div>
+          </div>
+          <div class="footer-address">
+            <p>Box 3233</p><p>1810 King's Way</p>
+            <p>King Street, 5th Avenue, New York</p>
+          </div>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+            <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>About Us</h3>
+          <div class="footer-links-list">
+            <a href="#">&rarr; Our Mission &amp; Values</a>
+            <a href="#">&rarr; Leadership</a>
+            <a href="#">&rarr; Awards</a>
+            <a href="#">&rarr; Publications &amp; Reports</a>
+          </div>
+        </div>
+        <div class="footer-col links-col">
+          <h3>Our Services</h3>
+          <div class="footer-links-list">
+            <a href="lung disease.html">&rarr; Lung Diseases</a>
+            <a href="lumber.html">&rarr; Lumbar Discectomy</a>
+            <a href="our services.html">&rarr; Heart</a>
+            <a href="our services.html">&rarr; Dental Service</a>
+          </div>
+        </div>
+        <div class="footer-col hours-col">
+          <h3>Hospital Hours</h3>
+          <div class="footer-hours-list">
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Monday - Friday</span>
+              <span class="hours-label">08:00 - 20:00</span>
+            </div>
+            <div class="hours-item">
+              <i class="fa-regular fa-clock"></i>
+              <span class="day-label">Saturday</span>
+              <span class="hours-label">09:00 - 18:00</span>
+            </div>
+          </div>
+          <div class="emergency-badge"><span>Emergency : 24 hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <div class="inner copyright-inner">
+        <div class="copyright-flex">
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Helper function to setup a carousel instance
+      function setupCarousel(trackId, prevBtnId, nextBtnId) {
+        const track = document.getElementById(trackId);
+        const prevBtn = document.getElementById(prevBtnId);
+        const nextBtn = document.getElementById(nextBtnId);
+        
+        if (!track || !prevBtn || !nextBtn) return;
+        
+        let currentIndex = 0;
+        
+        function getCardsPerView() {
+          if (window.innerWidth <= 560) return 1;
+          if (window.innerWidth <= 900) return 2;
+          return 3;
+        }
+        
+        function updateCarousel() {
+          const cardsPerView = getCardsPerView();
+          const totalCards = track.children.length;
+          const maxIndex = Math.max(0, totalCards - cardsPerView);
+          
+          // Clamp index
+          if (currentIndex < 0) currentIndex = 0;
+          if (currentIndex > maxIndex) currentIndex = maxIndex;
+          
+          // Calculate offset width
+          const cardWidth = track.children[0].getBoundingClientRect().width;
+          const gap = window.innerWidth <= 560 ? 0 : 40;
+          const offset = currentIndex * (cardWidth + gap);
+          
+          track.style.transform = `translateX(-${offset}px)`;
+          
+          // Disable/enable arrows
+          prevBtn.classList.toggle('disabled', currentIndex === 0);
+          nextBtn.classList.toggle('disabled', currentIndex === maxIndex);
+        }
+        
+        prevBtn.addEventListener('click', () => {
+          if (currentIndex > 0) {
+            currentIndex--;
+            updateCarousel();
+          }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+          const cardsPerView = getCardsPerView();
+          const totalCards = track.children.length;
+          if (currentIndex < totalCards - cardsPerView) {
+            currentIndex++;
+            updateCarousel();
+          }
+        });
+        
+        window.addEventListener('resize', updateCarousel);
+        window.addEventListener('load', updateCarousel);
+        updateCarousel();
+      }
+      
+      // Initialize both carousels independently
+      setupCarousel('carouselTrackLight', 'prevBtnLight', 'nextBtnLight');
+      setupCarousel('carouselTrackDark', 'prevBtnDark', 'nextBtnDark');
+    });
+  </script>
+</body>
+</html>

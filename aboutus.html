@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us 2 – Mediz Medical Center</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+
+  .about-hero-section-2 {
+    padding: 110px 0;
+    background-image: linear-gradient(rgba(26, 79, 160, 0.9), rgba(26, 79, 160, 0.9)), url('https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+  }
+  .about-hero-inner-2 {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .about-hero-left-2 h1 {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.5px;
+  }
+  .about-hero-left-2 p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
+  .about-hero-right-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .about-hero-lead {
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+  .about-hero-desc {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  
+  /* Mirror adjustments for Keep Improving section on variant 2 */
+  .mirror-improving-left {
+    padding-left: 30px;
+    padding-right: 0 !important;
+  }
+  
+  @media (max-width: 992px) {
+    .about-hero-inner-2 {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .about-hero-left-2 h1 {
+      font-size: 34px;
+    }
+    .mirror-improving-left {
+      padding-left: 0;
+    }
+  }
+  
+  
+  .mirror-private-care-right {
+    padding-left: 0 !important;
+    padding-right: 30px;
+  }
+  .mirror-private-care-left {
+    justify-content: flex-end !important;
+  }
+  @media (max-width: 992px) {
+    .mirror-private-care-right {
+      padding-right: 0;
+    }
+    .mirror-private-care-left {
+      justify-content: center !important;
+    }
+  }
+  
+  
+  .keep-improving-section {
+    padding-bottom: 40px !important;
+  }
+  
+  
+  .about-services-section {
+    padding: 30px 0 30px !important;
+    background: #fff;
+    border-bottom: 1px solid #f2f5fa;
+  }
+  .about-services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .about-services-title-wrap {
+    position: relative;
+  }
+  .about-services-title-wrap h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a4fa0;
+    position: relative;
+    z-index: 2;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 12px;
+  }
+  .about-services-watermark {
+    position: absolute;
+    top: -24px;
+    left: -5px;
+    font-size: 52px;
+    font-weight: 800;
+    color: #f4f7fc;
+    z-index: 1;
+    white-space: nowrap;
+    user-select: none;
+    font-family: 'Poppins', sans-serif;
+  }
+  .about-services-line {
+    width: 60px;
+    height: 2px;
+    background: #ccd5e8;
+    position: relative;
+    z-index: 2;
+  }
+  .about-services-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    background: #1a4fa0;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(26, 79, 160, 0.18);
+    transition: background .2s, transform .2s, box-shadow .2s;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+  .about-services-btn:hover {
+    background: #123c80;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 79, 160, 0.28);
+  }
+  
+  .about-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .about-svc-card {
+    background: #fff;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-svc-icon {
+    font-size: 34px;
+    color: #1a4fa0;
+    margin-bottom: 22px;
+  }
+  .about-svc-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 12px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .about-svc-card p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .about-svc-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1a4fa0;
+    transition: color .2s;
+    font-family: 'Poppins', sans-serif;
+  }
+  .about-svc-link:hover {
+    color: #123c80;
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 992px) {
+    .about-services-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 25px;
+    }
+    .about-services-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+  
+  
+  .about-faq-section {
+    padding: 100px 0;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+  .faq-inner {
+    max-width: 960px !important;
+    margin: 0 auto;
+  }
+  .faq-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.5px;
+  }
+  .faq-accordion-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+    padding: 18px 0;
+    position: relative;
+    outline: none;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-summary::before {
+    content: '+';
+    margin-right: 14px;
+    font-weight: 600;
+    font-size: 17px;
+    display: inline-block;
+    width: 14px;
+    transition: transform 0.2s;
+  }
+  details[open] .faq-summary::before {
+    content: '−';
+  }
+  .faq-summary:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .faq-content {
+    padding: 0 0 24px 28px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  
+  @media (max-width: 768px) {
+    .about-faq-section {
+      padding: 70px 0;
+    }
+    .faq-section-title {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    .faq-summary {
+      font-size: 13.5px;
+      padding: 15px 0;
+    }
+    .faq-content {
+      font-size: 12.5px;
+      padding-bottom: 18px;
+    }
+  }
+
+ 
+  .keep-improving-section {
+    padding: 90px 0 25px;
+    background: #fcfdfe;
+    padding-bottom: 40px !important;
+  }
+  .improving-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .improving-left {
+    padding-right: 20px;
+  }
+  .improving-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 18px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .improving-desc {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #666;
+    margin-bottom: 35px;
+  }
+  .skills-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .skill-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.8px;
+  }
+  .skill-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+  }
+  .skill-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: #ebebeb;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: #1a4fa0;
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+
+  .improving-right {
+    display: flex;
+    justify-content: center;
+  }
+  .improving-img-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+  }
+  .improving-img-accent {
+    position: absolute;
+    top: 30px;
+    right: -30px;
+    bottom: -30px;
+    left: 30px;
+    background: #eef4ff;
+    border-radius: 8px;
+    z-index: 1;
+  }
+  .improving-img {
+    position: relative;
+    z-index: 2;
+    border-radius: 8px;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 992px) {
+    .improving-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .improving-left {
+      padding-right: 0;
+    }
+    .improving-img-container {
+      max-width: 100%;
+    }
+    .improving-img-accent {
+      right: -15px;
+      bottom: -15px;
+      top: 15px;
+      left: 15px;
+    }
+    .improving-img {
+      height: 320px;
+    }
+  }
+
+  
+  .expertise-appt {
+    background: #fcfdfe !important;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+  }
+  .expertise-appt-inner {
+    background: #fcfdfe !important;
+  }
+  .expertise-col {
+    background: #fcfdfe !important;
+    padding: 20px 60px 20px 0 !important;
+  }
+  .exp-title-strength {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a4fa0;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+    font-family: 'Poppins', sans-serif;
+  }
+  .exp-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111 !important;
+    margin-bottom: 45px !important;
+  }
+  .exp-line {
+    background: #ccd5e8 !important;
+    max-width: 50px !important;
+  }
+  .exp-item {
+    align-items: center !important;
+    margin-bottom: 40px !important;
+  }
+  .exp-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #e6eeff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .exp-icon-inner {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1a4fa0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(26, 79, 160, 0.2);
+  }
+  .exp-icon-inner i {
+    color: #fff !important;
+    font-size: 18px;
+  }
+  .exp-text h4 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #111 !important;
+    margin-bottom: 6px !important;
+  }
+  .exp-text p {
+    font-size: 13.5px !important;
+    color: #666 !important;
+    line-height: 1.65 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .appt-col {
+    background: #f5f7fa !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+    position: relative;
+    overflow: hidden;
+  }
+  .appt-col::before,
+  .appt-overlay {
+    display: none !important;
+  }
+  .appt-form-wrap {
+    padding: 50px 45px !important;
+  }
+  .appt-form-wrap h3 {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #111 !important;
+    margin-bottom: 12px !important;
+  }
+  .appt-sub {
+    font-size: 14px !important;
+    color: #3b82f6 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 30px !important;
+  }
+  .appt-sub strong {
+    color: #1a4fa0 !important;
+  }
+  .appt-form input,
+  .appt-form textarea {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #333 !important;
+    font-size: 13.5px !important;
+    border-radius: 4px !important;
+    padding: 12px 16px !important;
+  }
+  .appt-form input::placeholder,
+  .appt-form textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+  .appt-form input:focus,
+  .appt-form textarea:focus {
+    border-color: #1a4fa0 !important;
+    background: #fff !important;
+  }
+  .submit-btn {
+    background: #4f8bf0 !important;
+    font-weight: 600 !important;
+    border-radius: 4px !important;
+    padding: 14px !important;
+    transition: background 0.2s !important;
+  }
+  .submit-btn:hover {
+    background: #3b7ae0 !important;
+  }
+
+  @media (max-width: 992px) {
+    .expertise-appt-inner {
+      grid-template-columns: 1fr !important;
+      gap: 50px;
+    }
+    .expertise-col {
+      padding: 0 !important;
+    }
+    .appt-form-wrap {
+      padding: 30px 24px !important;
+    }
+  }
+
+  
+  .stats-bar {
+    background: linear-gradient(120deg, #1e3fa0 0%, #2558cc 55%, #2d6ae0 100%);
+    position: relative;
+    z-index: 10;
+    margin: 0 60px;
+    border-radius: 8px;
+    transform: translateY(-10%);
+    box-shadow: 0 12px 48px rgba(20, 60, 160, .28);
+    overflow: hidden;
+  }
+
+  
+  .stats-bar::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, .18) 1.5px, transparent 1.5px),
+      radial-gradient(circle, rgba(255, 255, 255, .12) 1px, transparent 1px);
+    background-size: 36px 36px, 18px 18px;
+    background-position: 0 0, 9px 9px;
+    pointer-events: none;
+  }
+
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 44px 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .stat-item:first-child {
+    padding-left: 0;
+  }
+
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 5%;
+    bottom: 5%;
+    width: 1px;
+    background: rgba(255, 255, 255, .18);
+  }
+
+  .stat-item:last-child::after {
+    display: none;
+  }
+
+  .stat-num {
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .stat-label {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .78);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* Responsive styling */
+  @media (max-width: 992px) {
+    .stats-inner {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      padding: 30px;
+    }
+    .stat-item::after {
+      display: none;
+    }
+    .stats-bar {
+      margin: 0 20px;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .stats-inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="inner">
+    <div class="top-left">
+      <div class="top-info"><i class="fa-regular fa-clock"></i> Mon - Sun 0900 - 2100</div>
+      <div class="top-info"><i class="fa-solid fa-phone"></i> +1-2345-3455-33</div>
+      <div class="top-info"><i class="fa-regular fa-envelope"></i> test@gmail.com</div>
+    </div>
+    <div class="top-socials">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+</div>
+
+
+<div class="header">
+  <div class="inner">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">
+      <div class="logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+      <div class="logo-text">
+        <h2>Mediz</h2>
+        <span>Medical Center</span>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Trusted By</strong>
+          <span>120,000+ People</span>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Best Hospital</strong>
+          <span>U.K. News</span>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="b-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="b-text">
+          <strong>Number #1</strong>
+          <span>Clinic in London</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="inner">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="nav-dropdown active">
+        <a href="aboutus.html" class="active">About Us <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+        <div class="dropdown-menu">
+          <a href="our services.html">Our Services</a>
+        </div>
+      </div>
+      <div class="nav-dropdown mega-dropdown-trigger">
+        <a href="our services.html">Our Services <i class="fa-solid fa-chevron-down" style="font-size:9px"></i></a>
+        <div class="mega-dropdown-menu">
+         
+          <div class="mega-brand-col">
+            <div class="mega-brand-img"></div>
+            <div class="mega-brand-logo">
+              <i class="fa-solid fa-staff-snake"></i>
+              <span>Mediz</span>
+            </div>
+            <p>One of the first major discoveries relevant to the field of pulmonology was the discovery</p>
+          </div>
+          
+          <div class="mega-links-col">
+            <h3>Our Services</h3>
+            <div class="mega-links-list">
+              <a href="lung disease.html">Lung Diseases</a>
+              <a href="our services.html">Heart Diseases</a>
+              <a href="our services.html">Orthopaedic</a>
+              <a href="our services.html">General Surgery</a>
+              <a href="our services.html">Eye Care</a>
+              <a href="our services.html">Dental Service</a>
+              <a href="our services.html">Sport Injury</a>
+            </div>
+          </div>
+          
+          <div class="mega-links-col">
+            <h3>Sub Services</h3>
+            <div class="mega-links-list">
+              <a href="lumber.html">Lumbar Discectomy</a>
+              <a href="#">Endoscopy</a>
+              <a href="#">Elbow Arthroscopy</a>
+              <a href="#">Colorectal</a>
+              <a href="#">Knee Arthroscopy</a>
+              <a href="#">Hemorrhoids</a>
+              <a href="#">Cardio Oncology</a>
+            </div>
+          </div>
+         
+          <div class="mega-links-col">
+            <h3>Service Listing Style</h3>
+            <div class="mega-links-list">
+              <a href="our services.html">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="ourdoctors.html">Our Doctors</a>
+      <a href="pages.html">Pages</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="#" class="nav-contact-btn">Contact Now</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="about-hero-section-2">
+  <div class="inner about-hero-inner-2">
+    <div class="about-hero-left-2">
+      <h1>About Us</h1>
+      <p>Story about our hospital</p>
+    </div>
+    <div class="about-hero-right-2">
+      <h3 class="about-hero-lead">
+        One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin Drug discovery and drug.
+      </h3>
+      <p class="about-hero-desc">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="keep-improving-section">
+  <div class="inner improving-inner">
+    
+    <div class="improving-right">
+      <div class="improving-img-container">
+        <div class="improving-img-accent"></div>
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=700&q=80" alt="Hospital Surgery Team" class="improving-img">
+      </div>
+    </div>
+    
+   
+    <div class="improving-left mirror-improving-left">
+      <h2 class="improving-title">Keep improving our hospital</h2>
+      <p class="improving-desc">
+        Surgery of the respiratory tract is generally performed by specialists in cardiothoracic surgery (or thoracic surgery) though minor procedures may be performed by pulmonologists. Pulmonology is closely.
+      </p>
+      
+      <div class="skills-wrap">
+        
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">SOFTWARE DEVELOPMENT</span>
+            <span class="skill-val" data-target="100">100%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="width: 100%;" data-width="100%"></div>
+          </div>
+        </div>
+        
+       
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">USER INTERFACE</span>
+            <span class="skill-val" data-target="90">90%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="width: 90%;" data-width="90%"></div>
+          </div>
+        </div>
+        
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">USER EXPERIENCE</span>
+            <span class="skill-val" data-target="80">80%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="width: 80%;" data-width="80%"></div>
+          </div>
+        </div>
+        
+        
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">INFORMATION ARCHITECTURE</span>
+            <span class="skill-val" data-target="80">80%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="width: 80%;" data-width="80%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="about-services-section">
+  <div class="inner">
+    
+    <div class="about-services-header">
+      <div class="about-services-title-wrap">
+        <h2>Our Services</h2>
+        <span class="about-services-watermark">Our Services</span>
+        <div class="about-services-line"></div>
+      </div>
+      <a href="#" class="about-services-btn">View All Services &nbsp;&rarr;</a>
+    </div>
+    
+ 
+    <div class="about-services-grid">
+ 
+      <div class="about-svc-card">
+        <div class="about-svc-icon"><i class="fa-solid fa-lungs"></i></div>
+        <h3>Lung Diseases</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="about-svc-link">Learn More</a>
+      </div>
+      
+    
+      <div class="about-svc-card">
+        <div class="about-svc-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Heart Diseases</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="about-svc-link">Learn More</a>
+      </div>
+      
+      <div class="about-svc-card">
+        <div class="about-svc-icon"><i class="fa-solid fa-person-walking"></i></div>
+        <h3>Orthopaedic</h3>
+        <p>One of the key classifications is between traditional small molecule drugs; usually derived from chemical synthesis.</p>
+        <a href="#" class="about-svc-link">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="private-care-section">
+  <div class="inner private-care-inner">
+   
+    <div class="private-care-right mirror-private-care-right">
+      <h2 class="private-care-title">Private Care Service</h2>
+      <p class="private-care-lead">
+        Pharmaceuticals or drugs or medicines are classified in various other groups besides their origin on the basis
+      </p>
+      <p class="private-care-desc">
+        Surgery of the respiratory tract is generally performed by specialists in cardiothoracic surgery (or thoracic surgery) though minor procedures may be performed by pulmonologists. Pulmonology is closely.
+      </p>
+      
+      <ul class="private-care-list">
+        <li><i class="fa-regular fa-circle-dot"></i> CF-related diabetes (monthly)</li>
+        <li><i class="fa-regular fa-circle-dot"></i> Gastrointestinal (monthly)</li>
+        <li><i class="fa-regular fa-circle-dot"></i> CF-related liver disease (monthly)</li>
+        <li><i class="fa-regular fa-circle-dot"></i> Sweat testing (three times per month)</li>
+        <li><i class="fa-regular fa-circle-dot"></i> Difficult cystic fibrosis diagnosis (alternate months)</li>
+      </ul>
+      
+      <a href="#" class="private-care-btn">Learn More &nbsp;→</a>
+    </div>
+    
+
+    <div class="private-care-left mirror-private-care-left">
+      <div class="private-care-img-container">
+        <div class="private-care-img-accent"></div>
+        <img src="images/doctors.jpg" alt="Private Care Specialists" class="private-care-img">
+        <div class="play-btn" style="top: 50%;"><i class="fa-solid fa-play"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num" data-target="200">200</span>
+      <span class="stat-label">Doctors</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="29000" data-suffix="+">29,000+</span>
+      <span class="stat-label">Happy Patients</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="1000">1,000</span>
+      <span class="stat-label">Medical Beds</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="150">150</span>
+      <span class="stat-label">Winning Awards</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="expertise-appt">
+  <div class="expertise-appt-inner">
+
+    
+    <div class="expertise-col">
+      <span class="exp-title-strength">STRENGTH</span>
+      <h2 class="exp-title">Our Expertise <span class="exp-line"></span></h2>
+
+      <div class="exp-item">
+        <div class="exp-icon">
+          <div class="exp-icon-inner">
+            <i class="fa-solid fa-shield-virus"></i>
+          </div>
+        </div>
+        <div class="exp-text">
+          <h4>Immune system</h4>
+          <p>Drug discovery and drug development are complex and expensive endeavors</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-icon">
+          <div class="exp-icon-inner">
+            <i class="fa-solid fa-prescription-bottle-medical"></i>
+          </div>
+        </div>
+        <div class="exp-text">
+          <h4>Antimalarial</h4>
+          <p>Drug discovery and drug development are complex and expensive endeavors</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-icon">
+          <div class="exp-icon-inner">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+        </div>
+        <div class="exp-text">
+          <h4>Nutrition</h4>
+          <p>Drug discovery and drug development are complex and expensive endeavors</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="appt-col">
+      <div class="appt-form-wrap">
+        <h3>Make an appointment</h3>
+        <p class="appt-sub">We will send you a confirmation within 24 hours. <strong>Emergency?</strong><br><strong>Call 1-2554-2356-33</strong></p>
+        <form class="appt-form" onsubmit="return false">
+          <div class="form-row-2">
+            <input type="text" placeholder="Full Name*" required>
+            <input type="tel" placeholder="Phone*" required>
+          </div>
+          <div class="form-row-2">
+            <input type="email" placeholder="Email*" required>
+            <input type="text" placeholder="Lung Diseases">
+          </div>
+          <div class="form-row-2">
+            <input type="date" placeholder="Date">
+            <input type="time" placeholder="Time">
+          </div>
+          <textarea placeholder="Message*" rows="4"></textarea>
+          <button type="submit" class="submit-btn">SUBMIT NOW</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="about-faq-section" style="background-image: linear-gradient(rgba(26, 79, 160, 0.92), rgba(26, 79, 160, 0.92)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=80');">
+  <div class="inner faq-inner">
+    <h2 class="faq-section-title">Frequently Asked Questions</h2>
+    
+    <div class="faq-accordion-wrap">
+      
+     
+      <details class="faq-item" open>
+        <summary class="faq-summary">
+          How much will my hospital stay cost?
+        </summary>
+        <div class="faq-content">
+          <p>
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine.
+          </p>
+        </div>
+      </details>
+      
+   
+      <details class="faq-item">
+        <summary class="faq-summary">
+          What if I have difficulty paying for my hospital expenses?
+        </summary>
+        <div class="faq-content">
+          <p>
+            We offer multiple payment plans, financial assistance programs, and guidance on navigating insurance policies to ensure you receive the care you need without undue stress. Please speak with our billing desk for personalized assistance.
+          </p>
+        </div>
+      </details>
+      
+
+      <details class="faq-item">
+        <summary class="faq-summary">
+          What happens to my admission if I do not have the money to pay the deposit?
+        </summary>
+        <div class="faq-content">
+          <p>
+            In case of emergency, admission and treatment are prioritized immediately without any upfront payment. For planned procedures, our financial coordinators will work with you to arrange alternative options or payment plans prior to admission.
+          </p>
+        </div>
+      </details>
+      
+
+      <details class="faq-item">
+        <summary class="faq-summary">
+          How do I use my Medisave to pay the hospital bill?
+        </summary>
+        <div class="faq-content">
+          <p>
+            You can utilize your Medisave account to cover eligible hospitalization charges and surgical fees. You will need to provide your national registration details and sign a Medical Claims Authorization Form upon admission.
+          </p>
+        </div>
+      </details>
+  
+      <details class="faq-item">
+        <summary class="faq-summary">
+          How does the hospital deduct the funds from my Medisave account?
+        </summary>
+        <div class="faq-content">
+          <p>
+            The hospital billing department processes the claim directly with the central board. Eligible expenses are deducted automatically from your designated Medisave account, and you will receive a statement showing the detailed transaction.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-summary">
+          What if I am covered under my company medical benefits?
+        </summary>
+        <div class="faq-content">
+          <p>
+            Please present your corporate healthcare card or letter of guarantee from your employer at the registration counter. We work closely with most major corporate insurers to coordinate direct billing and minimize your out-of-pocket expenses.
+          </p>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+</section>
+
+<footer class="mediz-light-footer">
+  <div class="inner">
+    <div class="footer-grid">
+   
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <div class="f-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+          <div class="f-logo-text">
+            <h2>Mediz</h2>
+            <span>Medical Center</span>
+          </div>
+        </div>
+        <div class="footer-address">
+          <p>Box 3233</p>
+          <p>1810 King's Way</p>
+          <p>King Street, 5th Avenue, New York</p>
+        </div>
+        <div class="footer-contact-info">
+          <p><i class="fa-solid fa-phone"></i> +1-2345-3455-33</p>
+          <p><i class="fa-solid fa-envelope"></i> test@gmail.com</p>
+        </div>
+      </div>
+      
+     
+      <div class="footer-col links-col">
+        <h3>About Us</h3>
+        <div class="footer-links-list">
+          <a href="#">&rarr; Our Mission &amp; Values</a>
+          <a href="#">&rarr; Leadership</a>
+          <a href="#">&rarr; Transformation</a>
+          <a href="#">&rarr; Awards</a>
+          <a href="#">&rarr; Diversity is Our Specialty</a>
+          <a href="#">&rarr; Publications &amp; Reports</a>
+          <a href="#">&rarr; Policies &amp; Procedures</a>
+        </div>
+      </div>
+      
+   
+      <div class="footer-col links-col">
+        <h3>Our Services</h3>
+        <div class="footer-links-list">
+          <a href="#">&rarr; Lung Diseases</a>
+          <a href="#">&rarr; Orthopaedic</a>
+          <a href="#">&rarr; Pharmacy</a>
+          <a href="#">&rarr; Sport Injury</a>
+          <a href="#">&rarr; Heart</a>
+          <a href="#">&rarr; Dental Service</a>
+        </div>
+      </div>
+      
+      <div class="footer-col hours-col">
+        <h3>Hospital Hours</h3>
+        <div class="footer-hours-list">
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Monday - Friday</span>
+            <span class="hours-label">08:00 - 20:00</span>
+          </div>
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Saturday</span>
+            <span class="hours-label">09:00 - 18:00</span>
+          </div>
+          <div class="hours-item">
+            <i class="fa-regular fa-clock"></i>
+            <span class="day-label">Sunday</span>
+            <span class="hours-label">09:00 - 18:00</span>
+          </div>
+        </div>
+        <a href="pages.html" class="emergency-badge">
+          <span>Emergency : 24 hours</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="footer-copyright-bar">
+    <div class="inner copyright-inner">
+      <div class="copyright-flex">
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p>COPYRIGHT 2016 MEDIZ, ALL RIGHT RESERVED</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+
+  (function() {
+    function prepareCounters() {
+      document.querySelectorAll('.stats-bar .stat-num').forEach(el => {
+        if (el.dataset.prepared) return;
+        let target = parseInt(el.dataset.target);
+        let suffix = el.dataset.suffix || '';
+        
+        if (isNaN(target)) {
+          const rawText = el.textContent.trim();
+          target = parseInt(rawText.replace(/,/g, ''));
+          if (isNaN(target)) return;
+          suffix = rawText.replace(target.toString(), '').trim();
+          el.dataset.target = target;
+          el.dataset.suffix = suffix;
+        }
+        el.dataset.prepared = 'true';
+      });
+    }
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      if (isNaN(target)) return;
+
+      el.textContent = '0' + suffix;
+
+      const duration = 1800;
+      const fps      = 60;
+      const steps    = Math.ceil(duration / (1000 / fps));
+      let step       = 0;
+      
+      function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+      function tick() {
+        step++;
+        const progress = easeOutExpo(step / steps);
+        el.textContent = Math.round(progress * target).toLocaleString() + suffix;
+        if (step < steps) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString() + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initCounters() {
+      prepareCounters();
+      const statsBars = document.querySelectorAll('.stats-bar');
+      
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const bar = entry.target;
+              
+              
+              const rect = bar.getBoundingClientRect();
+              const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+              
+              if (inViewport) {
+                if (!bar.classList.contains('has-animated')) {
+                  bar.classList.add('has-animated');
+                  bar.querySelectorAll('.stat-num').forEach(el => animateCounter(el));
+                }
+                observer.unobserve(bar);
+              }
+            }
+          });
+        }, {
+          threshold: 0.15
+        });
+        
+        statsBars.forEach(bar => observer.observe(bar));
+      } else {
+        // Fallback for older browsers
+        const fallbackInit = () => {
+          statsBars.forEach(bar => {
+            if (bar.classList.contains('has-animated')) return;
+            const rect = bar.getBoundingClientRect();
+            const inViewport = (rect.top < window.innerHeight && rect.bottom > 0);
+            if (inViewport) {
+              bar.classList.add('has-animated');
+              bar.querySelectorAll('.stat-num').forEach(el => animateCounter(el));
+            }
+          });
+        };
+        window.addEventListener('scroll', fallbackInit);
+        window.addEventListener('resize', fallbackInit);
+        fallbackInit();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCounters);
+    } else {
+      initCounters();
+    }
+  })();
+</script>
+<script>
+
+  (function() {
+    function animateSkillBars() {
+      const skillsWrap = document.querySelector('.skills-wrap');
+      if (!skillsWrap) return;
+      if (skillsWrap.classList.contains('skills-prepared')) return;
+      skillsWrap.classList.add('skills-prepared');
+
+      const skillBars = skillsWrap.querySelectorAll('.skill-bar-fill');
+      const skillVals = skillsWrap.querySelectorAll('.skill-val');
+
+      
+      skillBars.forEach(bar => {
+        bar.style.width = '0%';
+        void bar.offsetWidth; 
+      });
+      skillVals.forEach(val => {
+        val.textContent = '0%';
+      });
+
+      function animateVal(el) {
+        const target = parseInt(el.dataset.target);
+        if (isNaN(target)) return;
+        let current = 0;
+        const duration = 1200; // Match CSS transition duration (1.2s)
+        const stepTime = Math.abs(Math.floor(duration / target));
+        const timer = setInterval(() => {
+          current += 1;
+          el.textContent = current + '%';
+          if (current >= target) {
+            clearInterval(timer);
+            el.textContent = target + '%';
+          }
+        }, stepTime);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              skillsWrap.classList.add('skills-animated');
+              
+              
+              setTimeout(() => {
+                // Fill bars
+                skillBars.forEach(bar => {
+                  bar.style.width = bar.dataset.width;
+                });
+                // Animate numbers
+                skillVals.forEach(val => {
+                  animateVal(val);
+                });
+              }, 100);
+
+              observer.unobserve(skillsWrap);
+            }
+          });
+        }, { threshold: 0.15 });
+        
+        observer.observe(skillsWrap);
+      } else {
+       
+        skillBars.forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+        skillVals.forEach(val => {
+          val.textContent = val.dataset.target + '%';
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', animateSkillBars);
+    } else {
+      animateSkillBars();
+    }
+    setTimeout(animateSkillBars, 150); 
+  })();
+</script>
+</body>
+</html>
